@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shobhanaben health review</title>
+<meta name="claude:search" content="A family health summary report with an interactive 3D see-through body, an animated heartbeat comparison, charts, medicine cards, a colour-coded status overview and a step-by-step plan to discuss with doctors. Clean white light-mode card-based look like a phone health app, with large type and simple graphics. Also called a care plan, patient summary or health dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light!important}
+:root{--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#2c2c2e);--blue:light-dark(#0071e3,#2997ff);--red:light-dark(#e8352b,#ff453a);--orange:light-dark(#e07a00,#ff9f0a);--green:light-dark(#1f9d45,#30d158);--purple:light-dark(#9a4fd6,#bf5af2);--soft:light-dark(#f5f5f7,#2c2c2e)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;line-height:1.07;margin:0}
+h2{font-size:clamp(32px,5vw,48px);font-weight:700}h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.white{background:var(--card)}.lead{font-size:clamp(19px,2.2vw,23px);color:var(--mute);max-width:46ch;margin-top:14px;line-height:1.4}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05)}
+.white .card{background:var(--soft);box-shadow:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav{display:none}.card,.step,.ask,figure{break-inside:avoid}.band{padding-block:28px}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--card);padding-top:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.03;max-width:20ch}
+.stage-g{display:grid;gap:20px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:28px;align-items:stretch}
+@media(max-width:900px){.stage-g{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:clamp(480px,68vh,680px);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#eef1f7 62%,#e3e8f1 100%);touch-action:pan-y;user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tg{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:7px;font:600 13px/1 inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.06);border-radius:99px;padding:8px 12px 8px 9px;box-shadow:0 4px 14px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap;min-height:34px;transition:background .2s,color .2s,opacity .2s}
+.tg .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.tg.on{background:var(--ink);color:#fff}
+.tg:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);background:rgba(255,255,255,.75);padding:6px 10px;border-radius:99px}
+.reset{position:absolute;right:14px;top:14px;font:500 14px inherit;font-family:inherit;border:0;background:rgba(255,255,255,.9);border-radius:99px;padding:10px 14px;min-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.08);color:var(--ink)}
+#fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+.map{width:100%;height:auto;max-height:100%}
+.panel{display:flex;flex-direction:column;gap:14px;padding:28px}
+.panel h3{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.025em}
+.panel .sec b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:3px}
+.panel .sec p{margin:0;font-size:16px}
+.panel .nx{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-radius:16px;padding:14px 16px}
+.panel .nx b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{font:500 15px inherit;font-family:inherit;display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{margin-top:22px;font-size:14px;color:var(--mute);border-left:3px solid var(--orange);padding:2px 0 2px 12px;max-width:80ch}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <p class="mute" style="font-weight:600;margin:0 0 10px">Shobhanaben S. Amin · 73 · reviewed 21 Dec 2026</p>
+  <h1>Her heart, brain, kidneys and medicines work as one system.</h1>
+  <p class="lead">Turn the body and tap a glowing part. Each one shows what her reports found and what we suggest asking her doctors.</p>
+  <div class="stage-g">
+   <div class="stage" id="stage">
+    <canvas id="gl" aria-label="Interactive 3D body showing her brain, heart, kidneys, blood vessels and medicines"></canvas>
+    <div id="tags"></div>
+    <button class="reset" id="reset" type="button">Whole body</button>
+    <div class="hint">Drag to turn · tap a label to zoom in</div>
+    <div id="fallback" hidden></div>
+   </div>
+   <aside class="card panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="note"><b>Please read first.</b> This was prepared from her reports and published medical guidelines. It is not a doctor's opinion. The suggestions are questions for her doctors. Do not stop or change any medicine on your own: stopping apixaban, lithium, propranolol or Pacitane suddenly can be dangerous.</p>
+ </div>
+</header>
+
+<template id="mapsvg"><svg class="map" viewBox="0 0 560 470" role="img" aria-label="Diagram: how her medicines connect her heart, brain, kidneys and mood">
+    <defs>
+     <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
+    </defs>
+    <!-- links -->
+    <path d="M150 215 Q190 120 255 88" fill="none" stroke="var(--red)" stroke-width="4" marker-end="url(#ar)"/>
+    <path d="M405 235 Q285 205 190 235" fill="none" stroke="var(--orange)" stroke-width="4" marker-end="url(#ar)"/>
+    <path d="M410 268 Q360 360 330 382" fill="none" stroke="var(--orange)" stroke-width="4" marker-end="url(#ar)"/>
+    <path d="M170 290 Q210 375 245 395" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+    <!-- organs -->
+    <g><circle cx="280" cy="70" r="52" fill="color-mix(in srgb,var(--purple) 14%,var(--card))"/><path d="M258 72c-9-2-11-16-2-20 0-9 12-13 18-7 5-6 17-5 19 4 9 1 12 13 4 18 3 9-6 16-14 12-5 6-15 5-17-2-7 1-11-1-8-5z" fill="none" stroke="var(--purple)" stroke-width="3"/><text x="280" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Brain</text></g>
+    <g><circle cx="140" cy="250" r="58" fill="color-mix(in srgb,var(--red) 13%,var(--card))"/><path d="M140 272c-26-17-34-30-28-41 5-10 19-11 28 0 9-11 23-10 28 0 6 11-2 24-28 41z" fill="var(--red)"/><text x="140" y="292" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Heart</text></g>
+    <g><circle cx="440" cy="250" r="54" fill="color-mix(in srgb,var(--blue) 13%,var(--card))"/><circle cx="440" cy="238" r="16" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M432 238h16M440 230v16" stroke="var(--blue)" stroke-width="3"/><text x="440" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Mood</text></g>
+    <g><circle cx="290" cy="410" r="50" fill="color-mix(in srgb,var(--green) 14%,var(--card))"/><path d="M276 392c-9 0-13 10-11 20 2 9 9 13 15 9 4-3 2-8 0-13 2-5 3-16-4-16zm28 0c9 0 13 10 11 20-2 9-9 13-15 9-4-3-2-8 0-13-2-5-3-16 4-16z" fill="var(--green)"/><text x="290" y="447" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Kidneys</text></g>
+    <!-- labels -->
+    <g font-size="14" font-weight="600">
+     <rect x="18" y="108" width="190" height="52" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="30" y="130" fill="var(--red)">AF clot caused the stroke</text><text x="30" y="150" fill="var(--mute)" font-weight="500">apixaban now protects</text>
+     <rect x="200" y="168" width="200" height="52" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="212" y="190" fill="var(--orange)">Propranolol + lithium</text><text x="212" y="210" fill="var(--mute)" font-weight="500">both slow the heart</text>
+     <rect x="370" y="330" width="176" height="52" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="382" y="352" fill="var(--orange)">Lithium strains</text><text x="382" y="372" fill="var(--mute)" font-weight="500">kidneys, eGFR 53</text>
+     <rect x="8" y="330" width="184" height="52" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="20" y="352" fill="var(--blue)">Heart medicines</text><text x="20" y="372" fill="var(--mute)" font-weight="500">change lithium levels</text>
+    </g>
+   </svg></template>
+
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;min-height:36px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll">
+ <a href="#stage">3D body</a><a href="#status">Status</a><a href="#beat">Heartbeat</a><a href="#numbers">Numbers</a><a href="#path">Suggested path</a><a href="#meds">Medicines</a><a href="#daily">Daily rules</a><a href="#warning">Warning signs</a><a href="#doctors">Doctor questions</a><a href="#sources">Sources</a>
+</div></nav>
+
+<style>
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:32px}
+.fig b{display:block;font-size:clamp(40px,5vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--c);margin:10px 0 8px}
+.fig span{font-size:15px;color:var(--mute)}
+.st h3{display:flex;gap:10px;align-items:center;margin:12px 0 6px}
+.st p{font-size:16px;margin:0}
+</style>
+<section class="band" id="status">
+ <div class="wrap">
+  <h2>Where things stand today</h2>
+  <p class="lead">Two areas are going well. Three need a doctor's decision soon.</p>
+  <div class="figs">
+   <div class="card fig" style="--c:var(--red)"><span class="tag">Needs review</span><b>39</b><span>lowest heart rate, beats per minute (normal 60–100)</span></div>
+   <div class="card fig" style="--c:var(--orange)"><span class="tag">Watch closely</span><b>53</b><span>kidney filtration, eGFR (was 76 in 2023)</span></div>
+   <div class="card fig" style="--c:var(--orange)"><span class="tag">Watch closely</span><b>11.4</b><span>haemoglobin, g/dL (was 13.6 before blood thinners)</span></div>
+   <div class="card fig" style="--c:var(--green)"><span class="tag">On target</span><b>61</b><span>LDL cholesterol (stroke target below 70)</span></div>
+  </div>
+  
+ </div>
+</section>
+
+<style>
+.ecg{background:var(--card)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.ctl button{font:500 15px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mon{border-radius:24px;background:#fff;border:1px solid #f1dcdc;margin-top:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.05)}
+.mon .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 6px}
+.mon .hd b{display:block;font-size:18px}.mon .hd span{font-size:14px;color:var(--mute)}
+.rate{display:flex;align-items:center;gap:10px}
+.rate svg{width:30px;height:30px;transform-origin:center;transition:transform .12s ease-out}
+.rate strong{font-size:40px;letter-spacing:-.03em;line-height:1;color:var(--c);font-variant-numeric:tabular-nums;min-width:2.1ch;text-align:right}
+.rate small{font-size:13px;color:var(--mute);line-height:1.1}
+.mon canvas{display:block;width:100%;height:200px}
+.live{padding:10px 20px 16px;font-size:16px;min-height:52px;display:flex;align-items:center;gap:10px}
+.live .dot{transition:background .3s}
+.keys{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
+.keys div{border-radius:18px;padding:14px 16px;background:var(--soft);border:2px solid transparent;transition:border-color .3s,background .3s,transform .3s}
+.keys div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));transform:translateY(-2px)}
+.keys b{display:block;color:var(--c);font-size:16px}.keys span{font-size:15px}
+</style>
+<section class="band ecg" id="beat">
+ <div class="wrap">
+  <h2>Her heartbeat, side by side with a healthy one</h2>
+  <p class="lead">Her 48-hour heart tracing in August 2025 showed four problems. Each one lights up as it passes on her monitor.</p>
+  <div class="ctl"><button type="button" id="ePlay" aria-pressed="false">Pause</button><button type="button" id="eSlow" aria-pressed="false">Slow motion</button></div>
+  <div class="mon" style="--c:var(--green)"><div class="hd"><div><b>A healthy heart</b><span>steady and even</span></div><div class="rate"><svg id="hA" viewBox="0 0 24 24"><path d="M12 21C4 15.5 2 11.5 3.5 8 5 4.5 9.5 4 12 7.5 14.5 4 19 4.5 20.5 8 22 11.5 20 15.5 12 21z" fill="#1f9d45"/></svg><strong id="bpmA">72</strong><small>beats<br>a minute</small></div></div><canvas id="ecgA"></canvas></div>
+  <div class="mon" style="--c:var(--red)"><div class="hd"><div><b>Her heart</b><span>the patterns found on her Holter</span></div><div class="rate"><svg id="hB" viewBox="0 0 24 24"><path d="M12 21C4 15.5 2 11.5 3.5 8 5 4.5 9.5 4 12 7.5 14.5 4 19 4.5 20.5 8 22 11.5 20 15.5 12 21z" fill="#e8352b"/></svg><strong id="bpmB">48</strong><small>beats<br>a minute</small></div></div><canvas id="ecgB"></canvas><div class="live"><span class="dot" id="nowDot" style="--c:var(--mute)"></span><span id="nowTxt">Watching her rhythm…</span></div></div>
+  <div class="keys" id="ekeys"></div>
+  <p class="mute" style="font-size:14px;margin-top:12px">An illustration of the patterns described in her report, not her actual tracing.</p>
+ </div>
+</section>
+
+<style>
+.ch{margin-top:8px}.ch h3{margin-bottom:4px}.ch .mute{font-size:15px;margin:0 0 18px}
+.hr{position:relative;height:56px;margin:26px 0 8px}
+.hr .ax{position:absolute;inset:22px 0 auto;height:12px;border-radius:99px;background:var(--soft)}
+.hr .ok{position:absolute;top:22px;height:12px;background:color-mix(in srgb,var(--green) 35%,transparent);border-radius:99px}
+.hr .her{position:absolute;top:26px;height:4px;background:var(--ink);border-radius:2px}
+.hr .pt{position:absolute;top:17px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--card);background:var(--c)}
+.hr .lb{position:absolute;top:-6px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:var(--c)}
+.hr .tk{position:absolute;top:42px;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:88px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:26px;background:var(--soft);border-radius:8px;position:relative;overflow:visible}
+.bar .f{height:100%;border-radius:8px;background:var(--c)}
+.bar .ln{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink);opacity:.55}
+.bar b{text-align:right}
+svg.eg{width:100%;height:240px;display:block}
+</style>
+<section class="band white" id="numbers">
+ <div class="wrap">
+  <h2>The numbers that matter, in pictures</h2>
+  <p class="lead">Cholesterol is the clearest success. Kidneys and haemoglobin need watching.</p>
+  <div class="grid" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">
+   <div class="card ch">
+    <h3>Kidney filtration fell, then held steady</h3>
+    <p class="mute">eGFR, mL/min · above 60 is normal · 45 is a common review line for lithium</p>
+    <svg class="eg" id="eg" role="img" aria-label="eGFR trend from 76 in 2023 to 53 in 2026"></svg>
+    <p style="font-size:15px;margin:6px 0 0">Steady for the last 9 months. Keeping it there is a long-term goal.</p>
+   </div>
+   <div class="card ch">
+    <h3>LDL cholesterol is now below the stroke target</h3>
+    <p class="mute">mg/dL · dashed line = target of 70</p>
+    <div class="bars" id="ldl"></div>
+   </div>
+   <div class="card ch">
+    <h3>Haemoglobin dropped after two blood thinners began</h3>
+    <p class="mute">g/dL · dashed line = lower normal, 12</p>
+    <div class="bars" id="hb"></div>
+    <p style="font-size:15px;margin:14px 0 0">The cause should be checked: iron studies and a stool test for hidden blood.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0 8px}
+@media(max-width:820px){.ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ph div{border-radius:18px;padding:16px 18px;background:var(--card);border-top:6px solid var(--c)}
+.ph b{display:block;font-size:13px;color:var(--c)}.ph strong{display:block;font-size:18px;margin:4px 0 4px;line-height:1.2}.ph span{font-size:14px;color:var(--mute)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:22px;overflow:hidden;background:var(--card);margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.step>div{padding:24px}
+.step .today{background:color-mix(in srgb,var(--c) 7%,var(--card));display:flex;flex-direction:column;gap:10px}
+.step h3{margin:0}.step p,.step li{font-size:16px}.step ul{margin:6px 0 0;padding-left:20px}
+.step .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:0}
+.flow{display:grid;gap:8px;margin-top:4px;counter-reset:f}
+.flow span{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:500}
+.flow span::before{counter-increment:f;content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chipz{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chipz span{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:500}
+.sugg{font-size:20px;font-weight:600;line-height:1.35;margin:6px 0 0}
+.why{font-size:14px!important;color:var(--mute);margin-top:12px!important}
+</style>
+<section class="band" id="path">
+ <div class="wrap">
+  <h2>Our suggested path ahead</h2>
+  <p class="lead">Based on the research, this is the direction we would ask her doctors about. One change at a time, each followed by a check.</p>
+  <div class="ph">
+   <div style="--c:var(--blue)"><b>Weeks 1–2</b><strong>Measure</strong><span>Fresh tests, BP and pulse diary</span></div>
+   <div style="--c:var(--purple)"><b>Week 3</b><strong>Decide together</strong><span>Cardiologist and psychiatrist see one list</span></div>
+   <div style="--c:var(--orange)"><b>Weeks 3–10</b><strong>Adjust slowly</strong><span>One change every 1–2 weeks</span></div>
+   <div style="--c:var(--green)"><b>Month 3 onwards</b><strong>Stay steady</strong><span>Checks every 3 months</span></div>
+  </div>
+  <div class="card" style="margin-top:16px;border-left:6px solid var(--blue)">
+   <h3>Weeks 1–2: tests and diary before the joint review</h3>
+   <div class="chipz" id="tests"></div>
+   <p class="mute" style="font-size:15px;margin-top:12px">At home: BP and pulse twice a day for 2 weeks, plus once after standing for 2 minutes. Note when tiredness or the odd walking feeling happens. Take every medicine strip to each visit.</p>
+  </div>
+  <div id="steps"></div>
+  <div class="card" style="margin-top:24px">
+   <h3>If the doctors agree, what this could mean for her</h3>
+   <div class="grid" style="margin-top:14px" id="gain"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.med{display:flex;flex-direction:column;gap:8px}
+.med .pill{display:flex;align-items:center;gap:12px}
+.med .ic{width:46px;height:26px;border-radius:99px;background:linear-gradient(90deg,var(--c) 50%,color-mix(in srgb,var(--c) 30%,var(--card)) 50%);flex:none}
+.med h3{font-size:19px}.med .gen{font-size:14px;color:var(--mute);margin:0}
+.med p{font-size:15px;margin:0}
+</style>
+<section class="band white" id="meds">
+ <div class="wrap">
+  <h2>Her 8 medicines, at a glance</h2>
+  <p class="lead">11 tablets a day from at least two doctors. Green = keep. Orange = review the dose. Red = discuss whether still needed.</p>
+  <div class="grid" style="margin-top:32px" id="medg"></div>
+ </div>
+</section>
+
+<style>
+.dd{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:32px}
+.dd ul{list-style:none;padding:0;margin:12px 0 0}
+.dd li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.dd li:first-child{border-top:0}
+.dd li .dot{margin-top:8px}
+</style>
+<section class="band" id="daily">
+ <div class="wrap">
+  <h2>Daily rules for the family</h2>
+  <p class="lead">Most everyday safety comes from four habits.</p>
+  <div class="dd" id="rules"></div>
+ </div>
+</section>
+
+<style>
+.alarm{background:var(--red);color:#fff}
+.alarm h2{color:#fff}.alarm .lead{color:rgba(255,255,255,.88)}
+.alarm .card{background:rgba(255,255,255,.12);box-shadow:none;color:#fff}
+.alarm li{margin:8px 0;font-size:16px}.alarm ul{padding-left:20px;margin:10px 0 0}
+.fast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:600px){.fast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fast div{background:#fff;color:var(--red);border-radius:14px;padding:10px 6px;text-align:center}
+.fast b{display:block;font-size:30px;line-height:1}.fast span{font-size:13px;color:#1d1d1f}
+</style>
+<section class="band alarm" id="warning">
+ <div class="wrap">
+  <h2>Call 108 at once for these</h2>
+  <p class="lead">Do not wait to see if it passes. Note the time.</p>
+  <div class="fast">
+   <div><b>B</b><span>Balance lost</span></div><div><b>E</b><span>Eyes, sudden vision loss</span></div><div><b>F</b><span>Face drooping</span></div><div><b>A</b><span>Arm or leg weak</span></div><div><b>S</b><span>Speech slurred</span></div><div><b>T</b><span>Time to go</span></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+   <div class="card"><h3>Emergency, call 108</h3><ul><li>Fainting or nearly fainting</li><li>Chest pain, or breathless at rest or lying flat</li><li>Vomiting blood, black stools, blood in urine</li><li>Bleeding that won't stop after 10 minutes of pressure</li><li>Any fall with a head knock, even if she seems fine</li><li>Sudden severe headache</li></ul></div>
+   <div class="card"><h3>Call her doctor the same day</h3><ul><li>Tremor much worse, unsteady walk, slurred speech, confusion or drowsiness (possible lithium excess)</li><li>Vomiting, diarrhoea or fever for more than a day</li><li>Pulse under 45, or under 50 with dizziness</li><li>Swollen ankles, or 2 kg weight gain in 3 days</li><li>Sudden change in mood or sleep</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ask{display:flex;flex-direction:column}
+.ask h3{display:flex;align-items:center;gap:10px}
+.ask ol{margin:12px 0 0;padding-left:22px}.ask li{font-size:15px;margin:8px 0}
+</style>
+<section class="band white" id="doctors">
+ <div class="wrap">
+  <h2>Questions to take to each doctor</h2>
+  <p class="lead">Show this section at each visit. Ask every doctor to confirm they have her full medicine list.</p>
+  <div class="grid" style="margin-top:32px" id="askg"></div>
+ </div>
+</section>
+
+<style>
+.src{font-size:15px}.src a{color:var(--blue);text-decoration:none}.src a:hover{text-decoration:underline}
+.src li{margin:6px 0}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+</style>
+<section class="band" id="sources">
+ <div class="wrap src">
+  <h2 style="font-size:32px">Sources</h2>
+  <p class="mute" style="margin-top:12px">Her records: lab reports Oct 2023 – May 2026 (Vishal Lab Vidyanagar and local lab), MRI at X-Ray House Anand (18 Aug 2025), echo at Tulip Heart Center (20 Aug 2025), 48-hour Holter (20–22 Aug 2025), family notes. eGFR values before May 2026 are estimated from creatinine with the CKD-EPI 2021 equation.</p>
+  <ul id="srcl"></ul>
+ </div>
+</section>
+<footer>Prepared for family discussion with her doctors · not medical advice · 21 Dec 2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={red:'var(--red)',orange:'var(--orange)',green:'var(--green)',blue:'var(--blue)',purple:'var(--purple)'};
+
+/* ---------- 3D body ---------- */
+const parts=[
+ {id:'all',name:'Overview',c:'blue',status:'Start here',focus:[0,.7,0],dist:11,
+  found:'A small stroke in Aug 2025 from an AF clot. The stroke treatment is working, and cholesterol is on target.',
+  means:'Her heart rhythm is also too slow at times, the heart muscle is stiff and kidney filtration has fallen. Several medicines affect each other.',
+  next:'One joint medicine review by her cardiologist and psychiatrist, with fresh tests. Tap the red heart first.'},
+ {id:'heart',name:'Heart',c:'red',status:'Needs review',pos:[.2,1.35,.15],dx:72,focus:[.15,1.3,0],dist:5.2,
+  found:'AF spells up to 2 h 45 min. Heart rate down to 39 with heart block and a 2.4 s pause. Normal pumping (60%) but a stiff muscle (Grade III) and NT-proBNP of 345.',
+  means:'Fast and slow spells together (tachy-brady). Propranolol and lithium both slow the heart. The stiff muscle likely explains breathlessness on stairs.',
+  next:'Ask about tapering propranolol slowly, a repeat Holter, a pacemaker check if still slow, and an SGLT2 inhibitor for the stiff heart.'},
+ {id:'brain',name:'Brain',c:'purple',status:'Recovering',pos:[-.05,3.05,.1],dx:-70,focus:[0,2.75,0],dist:4.6,
+  found:'A small stroke in the temporo-parietal area (the red spot), with a few tiny bleeds inside it. Mild small-vessel wear for her age.',
+  means:'Most likely a clot from AF. This area handles feeling, which matches the left-side numbness. Her mood has been stable on lithium for about 25 years.',
+  next:'A neurologist review of recovery. Keep lithium, with kidney and level checks every 3 months.'},
+ {id:'artery',name:'Basilar artery',c:'orange',status:'Watch',pos:[0,2.3,-.2],dx:-92,focus:[0,2.45,0],dist:4.6,
+  found:'A fatty narrowing in the main artery at the back of the brain (orange ring).',
+  means:'A second, separate stroke risk, and the likely reason aspirin was added to apixaban.',
+  next:'Ask the neurologist whether aspirin is still needed 16 months on, or apixaban alone is enough.'},
+ {id:'kidney',name:'Kidneys',c:'orange',status:'Watch closely',pos:[.42,.42,-.15],dx:74,focus:[0,.45,0],dist:5.4,
+  found:'Kidney filtration (eGFR) fell from about 76 in 2023 to 53 in 2026. It has been steady for 9 months.',
+  means:'Stage 3a kidney disease. Long-term lithium is a likely cause, with age adding to it.',
+  next:'Kidney, lithium, thyroid and calcium tests every 3 months. Steady fluids. No Brufen, Combiflam or Voveran.'},
+ {id:'blood',name:'Blood',c:'orange',status:'Watch closely',pos:[-.12,.95,.1],dx:-66,focus:[0,1,0],dist:8,
+  found:'Haemoglobin fell from 13.6 to 11.4 after two blood thinners began. LDL cholesterol 61 is on target. D-dimer is back to normal.',
+  means:'Mild anaemia can be a sign of slow blood loss while on apixaban plus aspirin.',
+  next:'Iron studies, a stool test for hidden blood, and the question about aspirin.'},
+ {id:'left',name:'Left arm and leg',c:'purple',status:'Recovering',pos:[.62,-1.9,.1],dx:80,focus:[.6,-.6,0],dist:10,
+  found:'Reduced feeling in the left arm and leg since the stroke, and a "funny" feeling when walking.',
+  means:'From the stroke, possibly worse with a slow pulse, low BP on standing or Pacitane. A fall is the biggest everyday risk on blood thinners.',
+  next:'Physiotherapy for balance and feeling. A BP check lying and standing. Home safety changes.'},
+ {id:'meds',name:'Medicines',c:'blue',status:'Joint review',pos:[1.75,2.45,.6],dx:0,focus:[1,1.4,0],dist:8.5,
+  found:'8 medicines, 11 tablets a day, from at least two doctors.',
+  means:'Propranolol and lithium slow the heart (orange paths). Heart medicines can change lithium levels. Aspirin plus apixaban raise bleeding. Apixaban protects the brain (green path).',
+  next:'One joint review of the full list, then one change at a time with a check after each.'}
+];
+const P=Object.fromEntries(parts.map(p=>[p.id,p]));
+let sel='all';
+const panel=$('panel'),chips=$('chips'),tagBox=$('tags');
+function show(id){sel=id;const p=P[id];
+ panel.innerHTML=`<span class="tag" style="--c:${C[p.c]};align-self:flex-start">${p.status}</span><h3>${p.name}</h3><div class="sec"><b>What was found</b><p>${p.found}</p></div><div class="sec"><b>What it means</b><p>${p.means}</p></div><div class="sec nx"><b>Suggestion to ask about</b><p>${p.next}</p></div>`;
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+ if(window.__focus)window.__focus(p)}
+chips.innerHTML=parts.map(p=>`<button type="button" data-p="${p.id}"><span class="dot" style="--c:${C[p.c]}"></span>${p.name}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)});
+$('reset').addEventListener('click',()=>show('all'));
+
+function fallback(){const f=$('fallback');f.hidden=false;f.innerHTML=document.getElementById('mapsvg').innerHTML;$('gl').style.display='none';tagBox.style.display='none';document.querySelector('.hint').style.display='none'}
+
+const T=window.THREE;
+let glOK=false;
+try{const t=document.createElement('canvas');glOK=!!(t.getContext('webgl2')||t.getContext('webgl'))}catch(e){}
+if(!T||!glOK){fallback()}else{try{
+ const cv=$('gl'),stage=$('stage');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const S=new T.Scene();
+ const cam=new T.PerspectiveCamera(32,1,.1,100);
+ S.add(new T.HemisphereLight(0xffffff,0xc9d3e3,.95));
+ const key=new T.DirectionalLight(0xffffff,.9);key.position.set(4,6,8);S.add(key);
+ const rim=new T.DirectionalLight(0x9fc4ff,.6);rim.position.set(-6,3,-6);S.add(rim);
+
+ const body=new T.Group();S.add(body);
+ const glass=new T.MeshPhysicalMaterial({color:0xb4c4da,transparent:true,opacity:.3,roughness:.15,metalness:0,clearcoat:1,clearcoatRoughness:.2,side:T.DoubleSide,depthWrite:false});
+ const glassL=glass.clone();glassL.color=new T.Color(0xc9a5ee);glassL.opacity=.32;
+ const shell=new T.MeshBasicMaterial({color:0x6f86a6,transparent:true,opacity:.12,side:T.BackSide,depthWrite:false});
+ const add=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);body.add(o);return o};
+ const limb=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),L=d.length();
+  const o=add(new T.CylinderGeometry(r*.92,r,L,28,1,true),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());
+  add(new T.SphereGeometry(r*.95,24,16),m,...b)};
+ /* torso */
+ const prof=[[0,-.42],[.6,-.4],[.72,-.1],[.66,.4],[.6,.9],[.76,1.5],[.95,1.85],[.72,2.08],[.26,2.17],[0,2.2]].map(([r,y])=>new T.Vector2(r,y));
+ const tor=add(new T.LatheGeometry(prof,48),glass);tor.scale.z=.56;
+ const tor2=add(new T.LatheGeometry(prof,48),shell);tor2.scale.set(1.02,1,.58);
+ add(new T.SphereGeometry(.6,40,30),glass,0,2.78,0).scale.set(.92,1.08,1);
+ add(new T.SphereGeometry(.62,40,30),shell,0,2.78,0).scale.set(.92,1.08,1);
+ limb([0,2.05,0],[0,2.32,0],.22,glass);
+ limb([-.98,1.9,0],[-1.28,.72,0],.17,glass);limb([-1.28,.72,0],[-1.42,-.4,.1],.14,glass);
+ limb([.98,1.9,0],[1.28,.72,0],.17,glassL);limb([1.28,.72,0],[1.42,-.4,.1],.14,glassL);
+ limb([-.36,-.3,0],[-.42,-1.85,.02],.25,glass);limb([-.42,-1.85,.02],[-.45,-3.3,-.02],.18,glass);
+ limb([.36,-.3,0],[.42,-1.85,.02],.25,glassL);limb([.42,-1.85,.02],[.45,-3.3,-.02],.18,glassL);
+
+ const mat=(hex,ei=.12)=>new T.MeshStandardMaterial({color:hex,emissive:hex,emissiveIntensity:ei,roughness:.45,metalness:.05});
+ /* brain with folds */
+ const bg=new T.SphereGeometry(.43,96,64),bp=bg.attributes.position,v=new T.Vector3();
+ for(let i=0;i<bp.count;i++){v.fromBufferAttribute(bp,i);const n=1+.045*Math.sin(v.x*22)*Math.sin(v.y*19)*Math.sin(v.z*21)+.02*Math.sin(v.x*41+v.z*33);v.multiplyScalar(n);bp.setXYZ(i,v.x,v.y,v.z)}
+ bg.computeVertexNormals();
+ const brain=add(bg,mat(0xa66ee0,.12),0,2.86,0);brain.scale.set(1,.82,1.12);
+ const fiss=add(new T.BoxGeometry(.012,.36,.9),new T.MeshBasicMaterial({color:0x7a46b0,transparent:true,opacity:.5}),0,2.99,0);
+ const spot=add(new T.SphereGeometry(.1,24,16),mat(0xff3b30,1.1),-.36,2.86,-.04);
+ const ring=add(new T.TorusGeometry(.07,.022,12,32),mat(0xff9500,.9),0,2.32,-.2);
+ /* heart */
+ const heart=new T.Group();const hm=mat(0xe0322a,.15);
+ [[-.1,.08],[.1,.08]].forEach(([x,y])=>{const s=new T.Mesh(new T.SphereGeometry(.17,32,24),hm);s.position.set(x,y,0);heart.add(s)});
+ const cone=new T.Mesh(new T.ConeGeometry(.255,.42,32),hm);cone.rotation.z=Math.PI;cone.position.y=-.16;heart.add(cone);
+ heart.position.set(.18,1.32,.1);heart.rotation.z=-.35;heart.scale.setScalar(1.05);body.add(heart);
+ /* kidneys */
+ const km=mat(0xd9581a,.1);
+ const kid=[-.42,.42].map(x=>{const k=add(new T.SphereGeometry(.2,32,24),km,x,.45,-.18);k.scale.set(.62,1,.5);k.rotation.z=x>0?-.2:.2;return k});
+ /* vessels with flowing blood */
+ const tube=(pts,hex,r=.025,op=.55)=>{const cu=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));add(new T.TubeGeometry(cu,80,r,10,false),new T.MeshStandardMaterial({color:hex,emissive:hex,emissiveIntensity:.25,transparent:true,opacity:op,depthWrite:false}));return cu};
+ const flows=[];
+ const flow=(cu,hex,n,sp,size=.035)=>{const g=new T.SphereGeometry(size,10,8),m=new T.MeshBasicMaterial({color:hex});for(let i=0;i<n;i++){const o=new T.Mesh(g,m);body.add(o);flows.push({o,cu,t:i/n,sp})}};
+ const aorta=tube([[.1,1.42,0],[.05,1.75,-.05],[-.12,1.6,-.12],[-.04,1.1,-.16],[0,.5,-.16],[0,-.3,-.1]],0xd0473f);
+ flow(aorta,0xff5a4f,10,.18);
+ const carL=tube([[.05,1.75,-.05],[-.1,2.1,-.05],[-.12,2.4,-.08],[-.25,2.75,-.05]],0xd0473f,.018);flow(carL,0xff5a4f,5,.22,.028);
+ const carR=tube([[.05,1.75,-.05],[.12,2.1,-.05],[.13,2.4,-.08],[.25,2.75,-.05]],0xd0473f,.018);flow(carR,0xff5a4f,5,.22,.028);
+ [-.42,.42].forEach(x=>{const c=tube([[0,.5,-.16],[x*.5,.47,-.17],[x,.45,-.18]],0xd0473f,.014);flow(c,0xff5a4f,3,.3,.022)});
+ /* medicine capsule and its paths */
+ const cap=new T.Group();
+ const cA=mat(0x0071e3,.15),cB=new T.MeshStandardMaterial({color:0xffffff,roughness:.3});
+ const c1=new T.Mesh(new T.CylinderGeometry(.16,.16,.3,32),cA);c1.position.y=.15;cap.add(c1);
+ const c2=new T.Mesh(new T.CylinderGeometry(.16,.16,.3,32),cB);c2.position.y=-.15;cap.add(c2);
+ const e1=new T.Mesh(new T.SphereGeometry(.16,32,16,0,Math.PI*2,0,Math.PI/2),cA);e1.position.y=.3;cap.add(e1);
+ const e2=new T.Mesh(new T.SphereGeometry(.16,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),cB);e2.position.y=-.3;cap.add(e2);
+ cap.position.set(1.75,1.95,.6);cap.rotation.z=.7;body.add(cap);
+ const mp=(a,mid,b,hex,n)=>{const cu=tube([a,mid,b],hex,.012,.45);flow(cu,hex,n,.12,.03)};
+ mp([1.65,1.85,.6],[1.0,1.9,.9],[.3,1.4,.2],0xff9500,6);
+ mp([1.65,1.8,.6],[1.4,.9,.5],[.5,.45,-.1],0xff9500,6);
+ mp([1.7,2.1,.6],[1.2,3.0,.7],[.3,2.95,.15],0x34c759,6);
+ /* clot path heart to brain */
+ const clot=tube([[.15,1.45,.15],[-.2,2.2,.3],[-.36,2.82,0]],0xe8352b,.01,.35);flow(clot,0xe8352b,4,.1,.03);
+
+ const anchors={heart:heart,brain:brain,artery:ring,kidney:kid[1],blood:null,left:null,meds:cap};
+ const highlight={heart:[hm],brain:[brain.material,spot.material],artery:[ring.material],kidney:[km],meds:[cA],left:[glassL]};
+ /* labels */
+ const tagParts=parts.filter(p=>p.pos);
+ tagBox.innerHTML=tagParts.map(p=>`<button class="tg" type="button" data-p="${p.id}" style="--c:${C[p.c]}"><span class="dot"></span>${p.name}</button>`).join('');
+ tagBox.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)});
+ const tagEl=Object.fromEntries([...tagBox.children].map(b=>[b.dataset.p,b]));
+
+ /* camera focus */
+ const camT=new T.Vector3(0,.7,0),camL=new T.Vector3(0,.7,0);let dist=11,distT=11,rotT=0,userRot=0,idle=0;
+ window.__focus=p=>{camT.set(...p.focus);distT=p.dist;userRot=0;idle=0};
+ /* drag */
+ let drag=null;
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:userRot};cv.setPointerCapture&&0});
+ addEventListener('pointermove',e=>{if(drag){userRot=drag.r+(e.clientX-drag.x)*.01;idle=0}});
+ addEventListener('pointerup',()=>drag=null);
+
+ /* heart beat schedule shared with the ECG */
+ const beatAt=window.__herBeats||[];
+ const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro2=new ResizeObserver(size);ro2.observe(stage);size();
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
+ const clock=new T.Clock(),pv=new T.Vector3();let t0=0;
+ function frame(){requestAnimationFrame(frame);if(!vis)return;
+  const dt=Math.min(clock.getDelta(),.05);const t=calm?0:clock.elapsedTime;idle+=dt;
+  const auto=(sel==='all'&&!drag&&idle>2&&!calm)?Math.sin(t*.25)*.45:0;
+  body.rotation.y+=((userRot+auto)-body.rotation.y)*.08;
+  const k=cam.aspect<.85?1.35:1;dist+=(distT*k-dist)*.08;camL.lerp(camT,.08);
+  cam.position.set(camL.x*.3,camL.y+.4,dist);cam.lookAt(camL);
+  /* heart pulse following her rhythm */
+  const cyc=window.__herCycle||8,tc=t%cyc;let pulse=0;for(const b of (window.__herBeats||[])){if(b.q){const d=tc-b.t;pulse=Math.max(pulse,Math.exp(-((d/.07)**2)))}}
+  heart.scale.setScalar(1.05+pulse*.13);
+  spot.scale.setScalar(1+.25*Math.sin(t*3)**2);
+  for(const f of flows){f.t=(f.t+f.sp*dt*(calm?0:1))%1;f.o.position.copy(f.cu.getPointAt(f.t))}
+  for(const [id,ms] of Object.entries(highlight)){const on=id===sel;ms.forEach(m=>{if(m.emissiveIntensity!==undefined){m.userData.base=m.userData.base??m.emissiveIntensity;m.emissiveIntensity+=((on?m.userData.base+.6:m.userData.base)-m.emissiveIntensity)*.1}})}
+  R.render(S,cam);
+  const w=stage.clientWidth,h=stage.clientHeight;
+  for(const p of tagParts){const el=tagEl[p.id];pv.set(...p.pos);body.localToWorld(pv);pv.project(cam);
+   const x=(pv.x+1)/2*w,y=(1-pv.y)/2*h,out=pv.z>1||x<20||x>w-20||y<20||y>h-20;
+   el.style.transform=`translate(${x+(p.dx||0)*(w<560?.6:1)}px,${y}px) translate(-50%,-50%)`;el.style.opacity=out?0:(sel==='all'||sel===p.id?1:.55);el.style.pointerEvents=out?'none':'auto'}
+ }
+ frame();
+}catch(err){console.error(err);fallback()}}
+show('all');
+
+/* ---------- ECG strips ---------- */
+function makeBeats(list){let t=0;return list.map(b=>{t+=b.rr;return {...b,t}})}
+const normal=makeBeats(Array.from({length:12},()=>({rr:.83,pr:.16,q:1})));
+const her=makeBeats([
+ {rr:.8,pr:.3,q:1},{rr:1.25,pr:.32,q:1},{rr:1.25,pr:.34,q:1},{rr:1.25,pr:.36,q:0},{rr:1.25,pr:.3,q:1},
+ {rr:1.55,pr:.3,q:1},{rr:2.4,pr:.3,q:1},
+ {rr:.9,af:1,q:1},{rr:.52,af:1,q:1},{rr:.66,af:1,q:1},{rr:.47,af:1,q:1},{rr:.7,af:1,q:1},{rr:.55,af:1,q:1},{rr:.6,af:1,q:1},{rr:.49,af:1,q:1},
+ {rr:1.3,pr:.3,q:1},{rr:.7}
+]);
+const nCyc=normal.at(-1).t,hCyc=her.at(-1).t;
+window.__herBeats=her;window.__herCycle=hCyc;
+const EV=[
+ {k:'slow',a:her[0].t-.55,b:her[2].t+.45,col:'#e07a00',name:'Slow signal',txt:'Slow signal: each beat starts late (first-degree heart block).'},
+ {k:'drop',a:her[3].t-.5,b:her[3].t+.4,col:'#0071e3',name:'Dropped beat',txt:'Dropped beat: the signal starts, but no beat follows.'},
+ {k:'pause',a:her[5].t+.4,b:her[6].t-.15,col:'#e8352b',name:'Pause 2.4 s',txt:'Pause: 2.4 seconds with no heartbeat. Rate falls to 39.'},
+ {k:'af',a:her[6].t+.45,b:her[14].t+.35,col:'#9a4fd6',name:'AF',txt:'AF: fast and irregular. This is when clots can form.'}
+];
+$('ekeys').innerHTML=EV.map(e=>`<div data-k="${e.k}" style="--c:${e.col}"><b>${e.name}</b><span>${(t=>t[0].toUpperCase()+t.slice(1))(e.txt.split(': ')[1])}</span></div>`).join('');
+const keyEl=Object.fromEntries([...$('ekeys').children].map(d=>[d.dataset.k,d]));
+const g=(x,m,s)=>Math.exp(-(((x-m)/s)**2));
+function sig(beats,cyc,t){const tc=((t%cyc)+cyc)%cyc;let y=0,af=0;
+ for(const b of beats){for(const off of [-cyc,0,cyc]){const bt=b.t+off,d=tc-bt;if(d<-1||d>1)continue;
+  if(b.pr&&!b.af)y+=.14*g(d+b.pr,0,.04);
+  if(b.q){y+=-.1*g(d,-.025,.012)+1*g(d,0,.013)-.26*g(d,.028,.014)+.28*g(d,.27,.07)}}
+  if(b.af&&tc>=b.t-b.rr&&tc<b.t)af=1}
+ if(af)y+=.05*Math.sin(tc*2*Math.PI*6.3)+.035*Math.sin(tc*2*Math.PI*9.1+1);
+ return y}
+const rr=(x,X,Y,W,H,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()};
+function strip(id,beats,cyc,col,bpmId,heartId,events){const c=$(id),x=c.getContext('2d');let W=0,H=0;
+ const rs=()=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+ new ResizeObserver(rs).observe(c);rs();
+ let shown='',lastBeat=-1;const hEl=$(heartId);
+ return t=>{if(!W)return null;const sec=Math.max(5,Math.min(9,W/120)),pps=W/sec,t0=t-sec;x.clearRect(0,0,W,H);
+  /* paper grid */
+  x.lineWidth=1;
+  for(let s=Math.ceil(t0/.2)*.2;s<t;s+=.2){const X=(s-t0)*pps,big=Math.abs(s-Math.round(s))<.01;x.strokeStyle=big?'#f0c9c9':'#f8e3e3';x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+  for(let yy=H%20;yy<H;yy+=20){x.strokeStyle='#f8e3e3';x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
+  /* event zones */
+  let cur=null;
+  if(events)for(const e of events){for(const k of [Math.floor(t0/cyc)-1,Math.floor(t0/cyc),Math.floor(t0/cyc)+1]){const A=k*cyc+e.a,B=k*cyc+e.b;if(B<t0||A>t)continue;
+   const X1=Math.max(0,(A-t0)*pps),X2=Math.min(W,(B-t0)*pps);x.fillStyle=e.col+'14';rr(x,X1,6,X2-X1,H-12,14);x.fill();
+   x.strokeStyle=e.col+'55';x.lineWidth=1.5;x.stroke();
+   if(X2-X1>40){x.font='600 13px -apple-system,Inter,sans-serif';const tw=x.measureText(e.name).width+18;const lx=Math.min(Math.max(X1+8,4),W-tw-4);x.fillStyle=e.col;rr(x,lx,14,tw,24,12);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(e.name,lx+9,31)}
+   if(t>=A&&t<=B)cur=e}}
+  /* trace with fading tail */
+  const base=H*.7,amp=H*.44,gr=x.createLinearGradient(0,0,W,0);gr.addColorStop(0,col+'00');gr.addColorStop(.35,col+'99');gr.addColorStop(1,col);
+  x.strokeStyle=gr;x.lineWidth=2.6;x.lineJoin='round';x.lineCap='round';x.shadowColor=col+'55';x.shadowBlur=6;x.beginPath();
+  for(let X=0;X<=W;X+=1.25){const Y=base-sig(beats,cyc,t0+X/pps)*amp;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.shadowBlur=0;
+  const hy=base-sig(beats,cyc,t)*amp;x.fillStyle=col+'33';x.beginPath();x.arc(W-3,hy,10,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(W-3,hy,4.5,0,7);x.fill();
+  /* rate and heart pulse */
+  const tc=((t%cyc)+cyc)%cyc;let prev=null,last=null,li=-1;beats.forEach((b,i)=>{if(b.q&&b.t<=tc){prev=last;last=b;li=i}});
+  if(last){const since=tc-last.t;hEl.style.transform=`scale(${1+.28*Math.exp(-((since/.09)**2))})`;
+   if(prev&&li!==lastBeat){lastBeat=li;const r=String(Math.max(39,Math.min(130,Math.round(60/(last.t-prev.t)))));if(r!==shown){$(bpmId).textContent=r;shown=r}}}
+  return cur}}
+const dA=strip('ecgA',normal,nCyc,'#1f9d45','bpmA','hA'),dB=strip('ecgB',her,hCyc,'#e8352b','bpmB','hB',EV);
+{const calmE=matchMedia('(prefers-reduced-motion: reduce)').matches;let on=true,paused=calmE,slow=false,last=performance.now(),clockT=hCyc*0+6.2,curK='';
+ new IntersectionObserver(es=>{on=es[0].isIntersecting}).observe($('beat'));
+ const pb=$('ePlay'),sb=$('eSlow');pb.textContent=paused?'Play':'Pause';
+ pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused))});
+ sb.addEventListener('click',()=>{slow=!slow;sb.setAttribute('aria-pressed',String(slow))});
+ const loop=n=>{requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(!on)return;if(!paused)clockT+=dt*(slow?.4:1);
+  dA(clockT);const e=dB(clockT);const k=e?e.k:'';
+  if(k!==curK){curK=k;Object.values(keyEl).forEach(d=>d.classList.toggle('on',d.dataset.k===k));$('nowTxt').textContent=e?e.txt:'Between events: her usual slow rhythm.';$('nowDot').style.setProperty('--c',e?e.col:'var(--mute)')}};
+ requestAnimationFrame(loop)}
+
+/* bars */
+const bars=(id,rows,max,line,unit)=>{$(id).innerHTML=rows.map(([d,v,c])=>`<div class="bar" style="--c:${C[c]}"><span class="mute">${d}</span><div class="t"><div class="f" data-w="${v/max*100}" style="width:${v/max*100}%"></div><div class="ln" style="left:${line/max*100}%"></div></div><b>${v}</b></div>`).join('')};
+bars('ldl',[['Oct 2023',111,'orange'],['Aug 2025',142,'red'],['Feb 2026',61,'green']],160,70);
+bars('hb',[['Oct 2023',11.3,'orange'],['Aug 2025',13.6,'green'],['Feb 2026',11.4,'orange']],16,12);
+
+/* eGFR line */
+const eg=[['Oct 23',76],['May 24',65],['Aug 25',53],['Feb 26',55],['May 26',53]];
+const svg=$('eg');
+function draw(){const W=svg.clientWidth||460,H=240,l=34,r=W-24,t=26,b=H-34,y=v=>b-(v-30)/(90-30)*(b-t),x=i=>l+i*(r-l)/(eg.length-1);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let s=`<rect x="${l}" y="${y(90)}" width="${r-l}" height="${y(60)-y(90)}" fill="var(--green)" opacity=".1"/>`;
+ s+=[[60,'normal 60','var(--green)'],[45,'review line 45','var(--orange)']].map(([v,lb,c])=>`<line x1="${l}" x2="${r}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${r}" y="${y(v)-6}" text-anchor="end" font-size="13" fill="${c}">${lb}</text>`).join('');
+ s+=`<polyline class="pl" points="${eg.map((d,i)=>x(i)+','+y(d[1])).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ s+=eg.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d[1])}" r="6" fill="var(--blue)" stroke="var(--card)" stroke-width="2.5"/><text x="${x(i)}" y="${y(d[1])-13}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${d[1]}</text><text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--mute)">${d[0]}</text>`).join('');
+ svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+/* suggested path steps */
+const steps=[
+ {c:'red',area:'Slow heart rate',now:'Propranolol 80 mg a day (for tremor) and lithium both slow a heart that already drops to 39 bpm with heart block.',
+  sug:'Ask the cardiologist and psychiatrist together whether propranolol can be <b>tapered off slowly</b> and the tremor handled another way. Then repeat the Holter.',
+  flow:['Taper propranolol slowly','Repeat Holter in 2–4 weeks','If still slow with symptoms, check for a pacemaker'],
+  why:'Beta-blockers are generally avoided when the heart is slow with heart block. Lithium can also slow the heart\'s natural pacemaker. Guidelines support a pacemaker when a tachy-brady pattern causes symptoms, or when a needed medicine such as lithium slows the heart.'},
+ {c:'red',area:'Two blood thinners',now:'Apixaban plus aspirin, 16 months after the stroke. Haemoglobin has fallen to 11.4.',
+  sug:'Ask whether she can move to <b>apixaban alone</b>, unless the neurologist has a specific reason to keep aspirin for the basilar artery narrowing.',
+  flow:['Neurologist view on basilar narrowing','Decide: apixaban alone, or both for a set time','Check haemoglobin and iron'],
+  why:'The 2023 American AF guideline prefers a blood thinner alone over adding aspirin for stable artery disease. A Dec 2025 study found about three times the rate of major bleeding when aspirin was added without a clear reason.'},
+ {c:'orange',area:'Tiredness and breathlessness',now:'Stiff heart muscle (Grade III) and raised NT-proBNP (345) suggest heart failure with normal pumping, called HFpEF.',
+  sug:'Ask whether an <b>SGLT2 inhibitor</b> (dapagliflozin or empagliflozin) suits her. If started, recheck lithium level and kidneys within 1–2 weeks.',
+  flow:['Repeat NT-proBNP','Start SGLT2 inhibitor if advised','Lithium + kidney check in 1–2 weeks'],
+  why:'Since 2023 these are the first tablets with the strongest European guideline recommendation for HFpEF. They are also used to slow kidney decline. They can lower lithium levels, so mood and lithium must be watched.'},
+ {c:'orange',area:'Pacitane (trihexyphenidyl)',now:'An anticholinergic medicine, usually for stiffness caused by older mood or psychosis medicines.',
+  sug:'Ask the psychiatrist why it was started and whether it can be <b>reduced slowly over a few weeks</b>.',
+  flow:['Confirm the reason','Slow taper if not needed','Watch memory, balance, bowels'],
+  why:'The 2023 Beers Criteria list it as a medicine to avoid in older adults. It can affect memory, confusion and falls, which matters more after a stroke. It must not be stopped suddenly.'},
+ {c:'green',area:'Lithium and kidneys',now:'Lithium has kept her well for 25 years. eGFR is 53 and steady. Levels are 0.52–0.64.',
+  sug:'<b>Keep lithium</b> at a low-normal level, with kidney, lithium, thyroid and calcium tests every 3 months. Agree a review point now (for example, eGFR below 45 or still falling).',
+  flow:['Tests every 3 months','Steady fluids, no NSAID painkillers','If below the review point, psychiatrist plans next step'],
+  why:'Experts no longer stop lithium automatically at this kidney level. Older adults are often kept at about 0.4–0.7. Kidney decline is usually slow, and relapse is a serious risk.'},
+ {c:'green',area:'Cholesterol, vitamins and recovery',now:'LDL 61 on rosuvastatin 40 mg. Fdson 12 twice a day for high homocysteine. Left-side numbness.',
+  sug:'Ask whether <b>rosuvastatin 20 mg</b> keeps LDL under 70, and whether Fdson can go to once a day after a homocysteine and B12 recheck. Start <b>physiotherapy</b> for balance and sensation.',
+  flow:['Lipids, B12, homocysteine','Adjust doses if on target','Physio and a daily walk'],
+  why:'The US rosuvastatin label advises extra care above 20 mg in Asian patients. Fewer tablets mean fewer side effects. Rehabilitation improves balance and lowers the fall risk while she is on blood thinners.'}
+];
+$('steps').innerHTML=steps.map(s=>`<article class="step" style="--c:${C[s.c]}"><div class="today"><h3>${s.area}</h3><p style="margin:0">${s.now}</p><p class="lbl" style="margin-top:6px">Steps</p><div class="flow">${s.flow.map(f=>`<span>${f}</span>`).join('')}</div></div><div><p class="lbl">Ask the doctor</p><p class="sugg">${s.sug}</p><p class="why">${s.why}</p></div></article>`).join('');
+
+const gain=[['green','Fewer tablets','Possibly from 11 to about 7–8 a day'],['green','More energy','If the heart rate rises once propranolol is reviewed'],['green','Lower bleeding risk','If aspirin is no longer needed'],['green','Clearer thinking, steadier walking','If Pacitane is reduced and physiotherapy starts'],['blue','Kidneys and mood protected','With checks every 3 months']];
+$('gain').innerHTML=gain.map(([c,t,d])=>`<div style="display:flex;gap:12px;--c:${C[c]}"><span class="dot" style="margin-top:9px"></span><div><b>${t}</b><p class="mute" style="font-size:15px;margin:2px 0 0">${d}</p></div></div>`).join('');
+
+/* medicines */
+const meds=[
+ ['green','Apixator 5','Apixaban 5 mg · 1 morning, 1 night','Main stroke protection for AF','Keep. Never miss or double a dose.'],
+ ['red','Ecosprin 75','Aspirin 75 mg · 1 a day','Probably for the narrowed basilar artery','Discuss: still needed with apixaban?'],
+ ['orange','Rosuson 40','Rosuvastatin 40 mg · 1 a day','Cholesterol; LDL now 61','Discuss: would 20 mg keep LDL on target?'],
+ ['orange','Fdson 12','Folic acid 5 mg + vitamin B12 · 2 a day','High homocysteine','Recheck levels; maybe 1 a day'],
+ ['green','Licab','Lithium carbonate · 1 a day','Keeps bipolar II stable','Keep, with tests every 3 months'],
+ ['red','Betacap TR 40','Propranolol slow release · 2 a day','Lithium hand tremor','Discuss: slows an already slow heart'],
+ ['green','S-Citapad 2.5','Escitalopram 2.5 mg · 1 a day','Mood','Keep; very low dose'],
+ ['red','Pacitane 2','Trihexyphenidyl 2 mg · 1 a day','Usually for medicine-caused stiffness','Discuss: slow taper if not needed']
+];
+$('medg').innerHTML=meds.map(([c,n,g,w,a])=>`<div class="card med" style="--c:${C[c]}"><div class="pill"><span class="ic"></span><div><h3>${n}</h3><p class="gen">${g}</p></div></div><p><b>For:</b> ${w}</p><span class="tag" style="align-self:flex-start">${a}</span></div>`).join('');
+
+/* daily rules */
+const rules=[
+ ['Lithium',[['green','Same dose, same time, every day'],['green','Drink 1.5–2 litres a day; more in hot weather'],['orange','Keep salt steady; no sudden low-salt diet'],['red','No Brufen, Combiflam, Voveran or similar painkillers. Use paracetamol (Crocin, Dolo).'],['orange','Vomiting, diarrhoea or fever? Call the psychiatrist the same day.']]],
+ ['Blood thinner',[['green','Apixaban about 12 hours apart, e.g. 8 am and 8 pm'],['red','Never take two doses together'],['green','No food restrictions'],['orange','Tell every dentist and surgeon before any procedure'],['green','Soft toothbrush, electric razor']]],
+ ['Food and movement',[['green','Vegetables, dal, whole grains, curd, some fruit and nuts'],['orange','Less ghee, fried snacks, sweets and bakery items'],['green','Daily walk, building to 20–30 minutes'],['green','Physiotherapy for balance and the left side'],['orange','Tea and coffee in moderation (tremor)']]],
+ ['Home safety',[['green','Night lights from bed to bathroom'],['green','Grab bars, non-slip mats, shower chair'],['red','Remove loose rugs and floor wires'],['green','Sit for a minute before standing up'],['green','Check her feet daily for cuts (left-side numbness)']]]
+];
+$('rules').innerHTML=rules.map(([t,l])=>`<div class="card"><h3>${t}</h3><ul>${l.map(([c,x])=>`<li><span class="dot" style="--c:${C[c]}"></span><span>${x}</span></li>`).join('')}</ul></div>`).join('');
+
+/* doctor questions */
+const ask=[
+ ['red','Cardiologist',['She also takes propranolol 80 mg a day for tremor, plus lithium. With a lowest heart rate of 39, heart block and a 2.4 s pause, is propranolol safe for her?','Could the slow heart explain her tiredness, low diastolic BP (52–79) and odd feeling when walking? Can we repeat the Holter?','Is this tachy-brady syndrome? Would a pacemaker help, now or later?','Is aspirin still needed with apixaban 16 months on? Haemoglobin fell from 13.6 to 11.4.','Does she have HFpEF? Would dapagliflozin or empagliflozin help, given lithium?','LDL is 61. Could rosuvastatin go from 40 mg to 20 mg?','What BP and pulse range should we aim for?']],
+ ['blue','Psychiatrist',['The heart is slow, with heart block. Is there a safer tremor treatment than propranolol?','Why was Pacitane started? Can it be tapered slowly?','What lithium level do you want at eGFR 53? How often should we test?','If heart medicines (SGLT2 inhibitors, water tablets) are added, how should lithium be watched?','At what kidney level would you change from lithium, and to what?']],
+ ['purple','Neurologist',['What is the plan for the basilar artery narrowing? Does it need aspirin?','Will the left-side numbness improve? Which rehabilitation is best?','Could the odd feeling when walking be from the stroke, medicines or heart?','Is a follow-up MRI or artery scan needed?']],
+ ['green','Family physician',['Can you order the tests and keep one master medicine list?','Anaemia check: iron, B12, stool for hidden blood','Are compression stockings suitable for her varicose veins?','Is she up to date on flu and pneumonia vaccines?']]
+];
+$('askg').innerHTML=ask.map(([c,t,q])=>`<div class="card ask" style="--c:${C[c]}"><h3><span class="dot"></span>${t}</h3><ol>${q.map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+
+$('tests').innerHTML=['ECG + repeat Holter','NT-proBNP','CBC + iron studies','Stool for hidden blood','Kidney panel + sodium, potassium, calcium','Urine albumin','Lithium level (12 h after dose)','TSH','B12 + homocysteine','HbA1c'].map(t=>`<span>${t}</span>`).join('');
+const src=[
+ ['2023 ACC/AHA AF guideline: blood thinner alone vs adding aspirin','https://pmc.ncbi.nlm.nih.gov/articles/PMC11095842/table/T58'],
+ ['Aspirin plus DOAC increases bleeding in AF (Ann Pharmacother, Dec 2025)','https://epocrates.com/online/article/aspirin-plus-doac-increases-bleeding-risk-in-afib-without-reducing-stroke'],
+ ['Lithium and the ECG: sinus node dysfunction','https://pmc.ncbi.nlm.nih.gov/articles/PMC6490621'],
+ ['Lithium-associated sinus node dysfunction: systematic review (2024)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11390494'],
+ ['Indications for permanent pacemakers (MSD Manual)','https://msdmanuals.com/professional/multimedia/table/indications-for-permanent-pacemakers'],
+ ['2023 ESC heart failure focused update: SGLT2 inhibitors in HFpEF','https://escardio.org/The-ESC/Press-Office/Press-releases/focused-update-of-esc-heart-failure-guidelines-published-today'],
+ ['Chronic kidney disease and lithium (Psychiatric Times, Mar 2026)','https://www.psychiatrictimes.com/view/chronic-kidney-disease-and-lithium-update-on-a-new-perspective'],
+ ['Using lithium in older adults with CKD (Carlat Report)','https://www.thecarlatreport.com/articles/5874-using-lithium-in-older-adults-with-chronic-kidney-disease'],
+ ['2023 AGS Beers Criteria summary','https://nursingcenter.com/Clinical-Resources/Guideline-Summaries/Beers-Criteria'],
+ ['Rosuvastatin US prescribing information (2026)','https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s047lbl.pdf'],
+ ['Fdson 12 composition','https://www.1mg.com/otc/fdson-12-tablet-otc369407']
+];
+$('srcl').innerHTML=src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+
+/* motion: bars grow and numbers glide; content is already visible without it */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ if(!calm&&window.Lenis){const lenis=new Lenis({lerp:.1});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-60})}))}
+ if(!calm&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.panel',{opacity:0,y:16,duration:.8,ease:'power2.out'});
+ }
+}catch(e){}
+}
+</script>
+</body>
+</html>
