@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shobhanaben health review</title>
-<meta name="claude:search" content="A family health summary report with an interactive 3D see-through body, an animated heartbeat comparison, charts, medicine cards, a colour-coded status overview and a step-by-step plan to discuss with doctors. Clean white light-mode card-based look like a phone health app, with large type and simple graphics. Also called a care plan, patient summary or health dashboard.">
+<meta name="claude:search" content="A family health summary report with an interactive 3D see-through body, an action checklist, a full table of every test result over time, an animated heartbeat comparison, charts, medicine cards, a colour-coded status overview and a step-by-step plan to discuss with doctors. Clean white light-mode card-based look like a phone health app, with large type and simple graphics. Also called a care plan, patient summary or health dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -65,6 +65,7 @@ p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
   <p class="mute" style="font-weight:600;margin:0 0 10px">Shobhanaben S. Amin · 73 · reviewed 21 Dec 2026</p>
   <h1>Her heart, brain, kidneys and medicines work as one system.</h1>
   <p class="lead">Turn the body and tap a glowing part. Each one shows what her reports found and what we suggest asking her doctors.</p>
+  <p style="margin-top:16px"><a href="#todo" style="display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 20px;border-radius:99px;min-height:44px">See what to do now ↓</a></p>
   <div class="stage-g">
    <div class="stage" id="stage">
     <canvas id="gl" aria-label="Interactive 3D body showing her brain, heart, kidneys, blood vessels and medicines"></canvas>
@@ -111,8 +112,44 @@ p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
 .nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
 @media(max-width:900px){.nav{position:static}}
 </style>
+<style>
+.todo{background:var(--card)}
+.latest{margin-top:28px;border-radius:24px;background:var(--soft);padding:22px}
+.latest .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.latest h3{font-size:20px}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:14px}
+.res div{background:var(--card);border-radius:18px;padding:16px;border-top:5px solid var(--c)}
+.res b{display:block;font-size:32px;letter-spacing:-.03em;line-height:1.05;color:var(--c)}
+.res em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:6px}
+.res span{display:block;font-size:15px;margin-top:6px}
+.plan{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
+.plan .card{display:flex;flex-direction:column;gap:6px}
+.plan .who{font-size:14px;color:var(--mute);margin:0 0 6px}
+.plan h3{display:flex;gap:12px;align-items:center}
+.plan h3 i{font-style:normal;width:40px;height:40px;flex:none;border-radius:50%;background:var(--c);color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:16px;cursor:pointer;min-height:44px}
+.ck:first-of-type{border-top:0}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--c);border-radius:8px;cursor:pointer;display:grid;place-content:center}
+.ck input:checked{background:var(--c)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.ck small{display:block;color:var(--mute);font-size:14px;text-decoration:none}
+</style>
+<section class="band todo" id="todo">
+ <div class="wrap">
+  <h2>What to do now</h2>
+  <p class="lead">The new report from 14 Dec 2026 confirms the plan. Do these three things, in this order. Tick each one as it is done.</p>
+  <div class="latest">
+   <div class="hd"><h3>Latest blood report · 14 Dec 2026</h3><span class="mute" style="font-size:14px">What changed since February</span></div>
+   <div class="res" id="res"></div>
+  </div>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
 <nav class="nav"><div class="scroll">
- <a href="#stage">3D body</a><a href="#status">Status</a><a href="#beat">Heartbeat</a><a href="#numbers">Numbers</a><a href="#path">Suggested path</a><a href="#meds">Medicines</a><a href="#daily">Daily rules</a><a href="#warning">Warning signs</a><a href="#doctors">Doctor questions</a><a href="#sources">Sources</a>
+ <a href="#todo">What to do</a><a href="#stage">3D body</a><a href="#status">Status</a><a href="#beat">Heartbeat</a><a href="#numbers">Numbers</a><a href="#matrix">All results</a><a href="#path">Suggested path</a><a href="#meds">Medicines</a><a href="#daily">Daily rules</a><a href="#warning">Warning signs</a><a href="#doctors">Doctor questions</a><a href="#sources">Sources</a>
 </div></nav>
 
 <style>
@@ -129,8 +166,8 @@ p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
   <div class="figs">
    <div class="card fig" style="--c:var(--red)"><span class="tag">Needs review</span><b>39</b><span>lowest heart rate, beats per minute (normal 60–100)</span></div>
    <div class="card fig" style="--c:var(--orange)"><span class="tag">Watch closely</span><b>53</b><span>kidney filtration, eGFR (was 76 in 2023)</span></div>
-   <div class="card fig" style="--c:var(--orange)"><span class="tag">Watch closely</span><b>11.4</b><span>haemoglobin, g/dL (was 13.6 before blood thinners)</span></div>
-   <div class="card fig" style="--c:var(--green)"><span class="tag">On target</span><b>61</b><span>LDL cholesterol (stroke target below 70)</span></div>
+   <div class="card fig" style="--c:var(--orange)"><span class="tag">Watch closely</span><b>11.3</b><span>haemoglobin, g/dL, Dec 2026 (was 13.6 before blood thinners)</span></div>
+   <div class="card fig" style="--c:var(--green)"><span class="tag">On target</span><b>58</b><span>LDL cholesterol, Dec 2026 (stroke target below 70)</span></div>
   </div>
   
  </div>
@@ -155,6 +192,12 @@ p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
 .keys{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
 .keys div{border-radius:18px;padding:14px 16px;background:var(--soft);border:2px solid transparent;transition:border-color .3s,background .3s,transform .3s}
 .keys div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));transform:translateY(-2px)}
+.dz{display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:14px;align-items:center;margin:10px 0;font-size:15px}
+.dz span{color:var(--mute)}.dz b{text-align:right;font-size:17px}
+.dt{position:relative;height:30px;background:var(--soft);border-radius:10px}
+.df{height:100%;border-radius:10px;background:var(--orange)}
+.hol{position:absolute;left:calc(25% + 10px);top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--red);white-space:nowrap}
+@media(max-width:600px){.dz{grid-template-columns:minmax(0,1fr) 56px}.dz span{grid-column:1/-1;margin-bottom:-6px}.dz .dt{grid-column:1}.hol{font-size:12px}}
 .keys b{display:block;color:var(--c);font-size:16px}.keys span{font-size:15px}
 </style>
 <section class="band ecg" id="beat">
@@ -165,6 +208,14 @@ p{margin:.5em 0}.mute{color:var(--mute)}.wrap{max-width:1180px;margin:0 auto}
   <div class="mon" style="--c:var(--green)"><div class="hd"><div><b>A healthy heart</b><span>steady and even</span></div><div class="rate"><svg id="hA" viewBox="0 0 24 24"><path d="M12 21C4 15.5 2 11.5 3.5 8 5 4.5 9.5 4 12 7.5 14.5 4 19 4.5 20.5 8 22 11.5 20 15.5 12 21z" fill="#1f9d45"/></svg><strong id="bpmA">72</strong><small>beats<br>a minute</small></div></div><canvas id="ecgA"></canvas></div>
   <div class="mon" style="--c:var(--red)"><div class="hd"><div><b>Her heart</b><span>the patterns found on her Holter</span></div><div class="rate"><svg id="hB" viewBox="0 0 24 24"><path d="M12 21C4 15.5 2 11.5 3.5 8 5 4.5 9.5 4 12 7.5 14.5 4 19 4.5 20.5 8 22 11.5 20 15.5 12 21z" fill="#e8352b"/></svg><strong id="bpmB">48</strong><small>beats<br>a minute</small></div></div><canvas id="ecgB"></canvas><div class="live"><span class="dot" id="nowDot" style="--c:var(--mute)"></span><span id="nowTxt">Watching her rhythm…</span></div></div>
   <div class="keys" id="ekeys"></div>
+  <div class="card dose" style="margin-top:20px">
+   <h3>The slow heartbeat was recorded on the lowest Betacap dose</h3>
+   <p class="mute" style="font-size:15px;margin:4px 0 16px">Betacap TR (propranolol) daily dose, from the psychiatrist's prescriptions</p>
+   <div class="dz"><span>Until 12 Feb 2026</span><div class="dt"><div class="df" style="width:25%"></div><em class="hol">Holter here: 39 beats a minute</em></div><b>20 mg</b></div>
+   <div class="dz"><span>13 Feb – 15 May 2026</span><div class="dt"><div class="df" style="width:50%"></div></div><b>40 mg</b></div>
+   <div class="dz"><span>16 May 2026 – now</span><div class="dt"><div class="df" style="width:100%;background:var(--red)"></div></div><b>80 mg</b></div>
+   <p style="font-size:16px;margin-top:16px">Her heart was already slow at 20 mg. The dose is now four times higher, and no heart tracing has been done since. <b>An ECG this week shows where her heart rate is today.</b></p>
+  </div>
   <p class="mute" style="font-size:14px;margin-top:12px">An illustration of the patterns described in her report, not her actual tracing.</p>
  </div>
 </section>
@@ -209,6 +260,81 @@ svg.eg{width:100%;height:240px;display:block}
     <p style="font-size:15px;margin:14px 0 0">The cause should be checked: iron studies and a stool test for hidden blood.</p>
    </div>
   </div>
+ </div>
+</section>
+
+<style>
+.mx-wrap{margin-top:28px;border-radius:24px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);overflow:hidden}
+.mx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:15px;font-variant-numeric:tabular-nums}
+.mx th,.mx td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.mx thead th{background:var(--card);font-size:13px;font-weight:600;color:var(--mute);position:sticky;top:0}
+.mx thead th b{display:block;color:var(--ink);font-size:15px}
+.mx td:first-child,.mx th:first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;white-space:normal;min-width:170px;box-shadow:1px 0 0 var(--line)}
+.mx td:first-child small{display:block;color:var(--mute);font-size:12px}
+.mx .rg{color:var(--mute);font-size:13px}
+.mx .rgm{display:none}
+@media(max-width:700px){.mx .rg{display:none}.mx .rgm{display:block;color:var(--mute);font-size:12px}.mx td:first-child,.mx th:first-child{min-width:128px;max-width:140px}table.mx{min-width:680px;font-size:14px}.mx th,.mx td{padding:9px 8px}.v{min-width:48px}}
+.mx tr.grp td{background:var(--soft);font-weight:700;font-size:14px;text-align:left;padding:12px}
+.mx tr.grp td:first-child{background:var(--soft)}
+.v{display:inline-block;min-width:58px;padding:4px 8px;border-radius:10px;font-weight:600}
+.v.lo,.v.hi{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange)}
+.v.bad{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.v.ok{color:var(--ink);font-weight:500}
+.v.na{color:var(--line)}
+.v sup{font-size:10px;margin-left:1px}
+.spark{width:84px;height:26px;display:block;margin:0 auto}
+.tn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);border-radius:6px}
+.tn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tn .ii{flex:none;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font:700 12px/18px Georgia,serif;text-align:center;font-style:italic}
+.mx tbody tr:not(.grp){cursor:pointer}
+.mx tbody tr:not(.grp):hover td{background:color-mix(in srgb,var(--blue) 4%,var(--card))}
+dialog#ti{border:0;padding:0;border-radius:26px;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog#ti::backdrop{background:rgba(20,20,25,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media(max-width:600px){dialog#ti{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:88dvh}}
+.ti-in{padding:24px;overflow:auto;max-height:inherit}
+.ti-hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ti-hd h3{font-size:28px;letter-spacing:-.025em}
+.ti-hd small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.ti-x{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;line-height:1}
+.ti-x:focus-visible{outline:3px solid var(--blue)}
+.ti-vals{display:flex;gap:8px;overflow-x:auto;margin:18px 0 6px;padding-bottom:4px}
+.ti-vals div{flex:none;background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;min-width:78px}
+.ti-vals em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.ti-sec{margin-top:16px}
+.ti-sec b{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.ti-sec p{margin:0;font-size:17px}
+.ti-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:480px){.ti-two{grid-template-columns:minmax(0,1fr)}}
+.ti-two div{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.ti-two b{color:var(--c);font-size:14px;display:block;margin-bottom:2px}.ti-two p{margin:0;font-size:15px}
+.ti-her{margin-top:16px;border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+.ti-her b{color:var(--blue);font-size:14px;display:block;margin-bottom:3px}.ti-her p{margin:0;font-size:17px}
+.ti-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.ti-nav button{font:500 15px inherit;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.ti-nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ti-nav button:disabled{opacity:.35;cursor:default}
+.lgd{display:flex;flex-wrap:wrap;gap:16px;padding:14px 18px;font-size:14px;color:var(--mute)}
+.lgd span{display:flex;align-items:center;gap:6px}
+</style>
+<section class="band" id="matrix">
+ <div class="wrap">
+  <h2>Every result since 2023, in one table</h2>
+  <p class="lead">All 50 tests from her reports, Oct 2023 to Dec 2026, side by side. Orange is outside the normal range; red needs attention. Tap any test to see what it does in the body and what her results mean. On a phone, swipe the table sideways.</p>
+  <div class="mx-wrap">
+   <div class="lgd"><span><i class="v ok" style="min-width:0;padding:0">5.0</i> normal</span><span><i class="v lo" style="min-width:0">5.0 ↓</i> below normal</span><span><i class="v hi" style="min-width:0">5.0 ↑</i> above normal</span><span><i class="v bad" style="min-width:0">5.0</i> needs attention</span><span>† from the family's handwritten summary</span></div>
+   <div class="mx-scroll"><table class="mx" id="mx"></table></div>
+  </div>
+  <dialog id="ti" aria-labelledby="tiName"><div class="ti-in">
+ <div class="ti-hd"><div><h3 id="tiName"></h3><small id="tiUnit"></small></div><button class="ti-x" id="tiX" type="button" aria-label="Close">×</button></div>
+ <div class="ti-vals" id="tiVals"></div>
+ <div class="ti-sec"><b>What it is</b><p id="tiWhat"></p></div>
+ <div class="ti-sec"><b>What it does in the body</b><p id="tiBody"></p></div>
+ <div class="ti-two"><div style="--c:var(--orange)"><b>If it is low</b><p id="tiLo"></p></div><div style="--c:var(--red)"><b>If it is high</b><p id="tiHi"></p></div></div>
+ <div class="ti-her"><b>What it means for her</b><p id="tiHer"></p></div>
+ <div class="ti-nav"><button type="button" id="tiPrev">← Previous test</button><button type="button" id="tiNext">Next test →</button></div>
+</div></dialog>
+  <p class="mute" style="font-size:14px;margin-top:12px">Normal ranges are the lab's own, except lithium (the 0.4–0.8 range often aimed for in older adults), LDL (the stroke-prevention target of 70) and eGFR (normal above 60). eGFR before May 2026 is estimated from creatinine.</p>
  </div>
 </section>
 
@@ -353,7 +479,7 @@ const parts=[
  {id:'heart',name:'Heart',c:'red',status:'Needs review',pos:[.2,1.35,.15],dx:72,focus:[.15,1.3,0],dist:5.2,
   found:'AF spells up to 2 h 45 min. Heart rate down to 39 with heart block and a 2.4 s pause. Normal pumping (60%) but a stiff muscle (Grade III) and NT-proBNP of 345.',
   means:'Fast and slow spells together (tachy-brady). Propranolol and lithium both slow the heart. The stiff muscle likely explains breathlessness on stairs.',
-  next:'Ask about tapering propranolol slowly, a repeat Holter, a pacemaker check if still slow, and an SGLT2 inhibitor for the stiff heart.'},
+  next:'An ECG this week: Betacap has gone up from 20 to 80 mg a day since this tracing. Then ask about tapering it slowly, a repeat Holter, a pacemaker check if still slow, and an SGLT2 inhibitor for the stiff heart.'},
  {id:'brain',name:'Brain',c:'purple',status:'Recovering',pos:[-.05,3.05,.1],dx:-70,focus:[0,2.75,0],dist:4.6,
   found:'A small stroke in the temporo-parietal area (the red spot), with a few tiny bleeds inside it. Mild small-vessel wear for her age.',
   means:'Most likely a clot from AF. This area handles feeling, which matches the left-side numbness. Her mood has been stable on lithium for about 25 years.',
@@ -367,8 +493,8 @@ const parts=[
   means:'Stage 3a kidney disease. Long-term lithium is a likely cause, with age adding to it.',
   next:'Kidney, lithium, thyroid and calcium tests every 3 months. Steady fluids. No Brufen, Combiflam or Voveran.'},
  {id:'blood',name:'Blood',c:'orange',status:'Watch closely',pos:[-.12,.95,.1],dx:-66,focus:[0,1,0],dist:8,
-  found:'Haemoglobin fell from 13.6 to 11.4 after two blood thinners began. LDL cholesterol 61 is on target. D-dimer is back to normal.',
-  means:'Mild anaemia can be a sign of slow blood loss while on apixaban plus aspirin.',
+  found:'Haemoglobin fell from 13.6 to 11.3 after two blood thinners began, and has stayed low for 10 months (Dec 2026). The red cells look pale, a sign of low iron. Platelets are at the bottom of normal. LDL cholesterol 58 is on target.',
+  means:'Low haemoglobin with pale red cells often means low iron, which can come from slow blood loss while on apixaban plus aspirin. It adds to her tiredness.',
   next:'Iron studies, a stool test for hidden blood, and the question about aspirin.'},
  {id:'left',name:'Left arm and leg',c:'purple',status:'Recovering',pos:[.62,-1.9,.1],dx:80,focus:[.6,-.6,0],dist:10,
   found:'Reduced feeling in the left arm and leg since the stroke, and a "funny" feeling when walking.',
@@ -577,10 +703,187 @@ const dA=strip('ecgA',normal,nCyc,'#1f9d45','bpmA','hA'),dB=strip('ecgB',her,hCy
   if(k!==curK){curK=k;Object.values(keyEl).forEach(d=>d.classList.toggle('on',d.dataset.k===k));$('nowTxt').textContent=e?e.txt:'Between events: her usual slow rhythm.';$('nowDot').style.setProperty('--c',e?e.col:'var(--mute)')}};
  requestAnimationFrame(loop)}
 
+
+/* latest report + action plan */
+const res=[
+ ['orange','Haemoglobin','11.3','Still low (normal 12–16). Pale red cells suggest low iron.'],
+ ['green','LDL cholesterol','58','Best so far. Below the stroke target of 70.'],
+ ['orange','Platelets','1,50,000','At the bottom of normal; was 2,36,000 in Aug 2025.'],
+ ['green','Triglycerides','90','Normal (below 150).'],
+ ['green','HDL, good cholesterol','57','Good.']
+];
+$('res').innerHTML=res.map(([c,n,v,d])=>`<div style="--c:${C[c]}"><em>${n}</em><b>${v}</b><span>${d}</span></div>`).join('');
+const plan=[
+ ['blue','1','This week','Family',[
+   ['Get an ECG and pulse check this week','Betacap has gone up from 20 to 80 mg a day since the tracing that showed 39 beats a minute'],
+   ['Book one appointment with the cardiologist','Take this page and every medicine strip; tell Anilbhai (psychiatrist) too'],
+   ['Start a BP and pulse diary','Twice a day for 2 weeks, plus once after standing for 2 minutes'],
+   ['Get the blood tests done before the visit','Iron studies (ferritin, iron saturation), stool test for hidden blood, kidney panel, lithium level, TSH, NT-proBNP, and an ECG']]],
+ ['purple','2','At the doctor','Ask these four questions',[
+   ['Is Betacap (propranolol) safe with her slow heart?','It dropped to 39 beats a minute on only 20 mg; she now takes 80 mg'],
+   ['Is aspirin still needed with apixaban?','Haemoglobin has stayed low for 10 months and platelets are falling'],
+   ['Does she need iron tablets or an iron drip?','Only after the iron test result'],
+   ['Is there a tablet for the stiff heart muscle?','And how to check lithium if one is started']]],
+ ['green','3','Every day','Mummy, with family help',[
+   ['Tablets at the same time each day','Apixator twice a day, about 12 hours apart'],
+   ['8 to 10 glasses of water a day','More in hot weather'],
+   ['No Brufen, Combiflam or Voveran','Use Crocin or Dolo for pain'],
+   ['A short walk every day; stand up slowly','Someone nearby on the stairs']]]
+];
+let done={};try{done=JSON.parse(localStorage.getItem('shobhana-todo')||'{}')}catch(e){}
+$('plan').innerHTML=plan.map(([c,n,t,who,items],pi)=>`<div class="card" style="--c:${C[c]}"><h3><i>${n}</i>${t}</h3><p class="who">${who}</p>${items.map(([a,b],ii)=>{const id=`td-${pi}-${ii}`;return `<label class="ck"><input type="checkbox" id="${id}" ${done[id]?'checked':''}><span>${a}<small>${b}</small></span></label>`}).join('')}</div>`).join('');
+$('plan').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;done[e.target.id]=e.target.checked;try{localStorage.setItem('shobhana-todo',JSON.stringify(done))}catch(err){}});
+
+
+/* full results matrix */
+const D=['Oct 2023','May 2024','Aug 2025','Feb 2026','May 2026','Dec 2026'];
+const DD=['20 Oct','14 May','16–19 Aug','5 Feb','15–19 May','14 Dec'];
+/* [name, unit, low, high, values(6), note, badBeyond] ; null = not tested ; values with 'h' suffix flag handwritten */
+const M=[
+ ['Blood count'],
+ ['Haemoglobin','g/dL',12,16,[11.3,null,13.6,11.4,null,11.3],'bad'],
+ ['RBC count','million/cmm',4,5.2,[4.02,null,5.04,4.19,null,4.23]],
+ ['PCV (haematocrit)','%',37,47,[36.7,null,44,37.6,null,37.3]],
+ ['MCV','fL',78,98,[91.3,null,87.3,89.7,null,88.2]],
+ ['MCH','pg',27,32,[28.1,null,27,27.2,null,26.7]],
+ ['MCHC','g/dL',31.5,36,[30.8,null,30.9,30.3,null,30.3]],
+ ['WBC count','/cmm',4000,10000,[6230,null,7380,5900,null,6680]],
+ ['Platelets','/cmm',150000,450000,[154000,null,236000,196000,null,150000]],
+ ['Polymorphs','%',40,70,[52,null,61,53,null,70]],
+ ['Lymphocytes','%',20,40,[41,null,32,39,null,24]],
+ ['Eosinophils','%',1,5,[3,null,2,2,null,1]],
+ ['Monocytes','%',2,4,[4,null,5,6,null,5]],
+ ['Basophils','%',0,2,[0,null,0,0,null,0]],
+ ['ESR (1 hour)','mm',0,20,[76,null,null,null,null,null]],
+ ['Kidneys'],
+ ['Creatinine','mg/dL',.6,1.5,[.82,'0.94†','1.10',1.07,1.08,null]],
+ ['eGFR, filtration','mL/min',60,Infinity,['~76','~65','~53','~55',52.9,null],'bad'],
+ ['Urea','mg/dL',10,50,[23,null,35,null,37,null]],
+ ['Uric acid','mg/dL',2.5,6,[6.9,null,6.8,null,6.4,null]],
+ ['Calcium','mg/dL',8.5,10.2,[9.5,null,null,null,null,null]],
+ ['Cholesterol'],
+ ['LDL cholesterol','mg/dL',0,70,[111,null,142,61,null,58],'bad'],
+ ['Total cholesterol','mg/dL',0,199,[204,null,222,150,null,133]],
+ ['HDL, good cholesterol','mg/dL',35,Infinity,[55,null,48,64,null,57]],
+ ['Triglycerides','mg/dL',0,150,[190,null,160,125,null,90]],
+ ['VLDL','mg/dL',0,30,[38,null,32,25,null,18]],
+ ['LDL / HDL ratio','',1,3.4,[2.0,null,3.0,1.0,null,1.0]],
+ ['Cholesterol / HDL ratio','',0,3.5,[3.7,null,4.6,2.3,null,2.3]],
+ ['Lithium and thyroid'],
+ ['Lithium level','mEq/L',.4,.8,['0.88†',.56,'0.64†',.52,null,null]],
+ ['TSH','µIU/mL',.5,8.9,['5.98†',3.49,'3.50†',3.44,null,null]],
+ ['T3','ng/mL',.64,1.52,['0.77†',null,'0.92†',.89,null,null]],
+ ['T4','µg/dL',5,10.7,['5.91†',null,'8.18†',5.78,null,null]],
+ ['Free T3','',null,null,['2.17†',null,null,null,null,null]],
+ ['Free T4','',null,null,['0.82†',null,null,null,null,null]],
+ ['Liver'],
+ ['SGOT (AST)','U/L',1,40,[19,null,14,null,13,null]],
+ ['SGPT (ALT)','U/L',4,42,[21,null,19,null,17,null]],
+ ['Bilirubin, total','mg/dL',.2,1.1,[null,null,.54,null,.73,null]],
+ ['Bilirubin, direct','mg/dL',.1,.5,[null,null,.2,null,.23,null]],
+ ['Alkaline phosphatase','U/L',30,120,[null,null,69,null,71,null]],
+ ['Albumin','g/dL',3.5,5,[null,null,4.5,null,4.3,null]],
+ ['Total protein','g/dL',6,8,[null,null,7.2,null,null,null]],
+ ['Globulin','g/dL',2.5,3.5,[null,null,2.7,null,null,null]],
+ ['Heart, clotting and others'],
+ ['D-dimer (clot marker)','ng/mL',0,500,[null,null,1084,326,null,null],'bad'],
+ ['NT-proBNP (heart strain)','pg/mL',0,125,[null,null,345.5,null,null,null],'bad'],
+ ['PT (clotting time)','seconds',10.1,12.9,[null,null,11.2,null,null,null]],
+ ['INR','',.85,1.15,[null,null,.97,null,null,null]],
+ ['Homocysteine','µmol/L',4.44,13.56,[null,null,17.41,null,null,null]],
+ ['Ferritin (iron store)','ng/mL',4.63,204,[null,null,66.94,null,null,null]],
+ ['Lipoprotein(a)','mg/dL',0,30,[null,null,10,null,null,null]],
+ ['Ammonia (lab asked to repeat)','µmol/L',18,72,[null,null,139.23,null,null,null]],
+ ['Fasting sugar','mg/dL',70,110,[80,null,null,null,null,null]],
+ ['Sugar after meal','mg/dL',80,140,[109,null,null,null,null,null]]
+];
+const num=v=>v==null?null:parseFloat(String(v).replace(/[~†]/g,''));
+const fmt=v=>{const n=num(v);if(n>=1000)return n.toLocaleString('en-IN');return String(v).replace('†','')};
+const spark=vals=>{const p=vals.map((v,i)=>[i,num(v)]).filter(x=>x[1]!=null);if(p.length<3)return '';const ys=p.map(x=>x[1]),lo=Math.min(...ys),hi=Math.max(...ys),r=hi-lo||1;
+ const X=i=>4+i*(76/5),Y=y=>22-(y-lo)/r*18;return `<svg class="spark" viewBox="0 0 84 26" aria-hidden="true"><polyline points="${p.map(([i,y])=>X(i)+','+Y(y)).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(p.at(-1)[0])}" cy="${Y(p.at(-1)[1])}" r="3" fill="var(--blue)"/></svg>`};
+const rng=(lo,hi)=>lo==null?'–':hi===Infinity?`above ${lo}`:lo===0?`below ${hi}`:`${lo.toLocaleString('en-IN')}–${hi.toLocaleString('en-IN')}`;
+$('mx').innerHTML=`<thead><tr><th>Test</th><th class="rg">Normal range</th>${D.map((d,i)=>`<th><b>${d}</b>${DD[i]}</th>`).join('')}<th>Trend</th></tr></thead><tbody>`+
+ M.map(r=>{if(r.length===1)return `<tr class="grp"><td colspan="9" style="position:sticky;left:0">${r[0]}</td></tr>`;
+  const [n,u,lo,hi,vals,bad]=r;
+  return `<tr data-i="${M.indexOf(r)}"><td><button class="tn" type="button" data-i="${M.indexOf(r)}">${n}<span class="ii" aria-hidden="true">i</span></button>${u?`<small>${u}</small>`:''}<span class="rgm">normal ${rng(lo,hi)}</span></td><td class="rg">${rng(lo,hi)}</td>${vals.map(v=>{if(v==null)return '<td><span class="v na">·</span></td>';
+   const x=num(v),h=String(v).includes('†');let c='ok',a='';
+   if(lo!=null){if(x<lo){c=bad?'bad':'lo';a=' ↓'}else if(x>hi){c=bad?'bad':'hi';a=' ↑'}}
+   return `<td><span class="v ${c}">${fmt(v)}${a}${h?'<sup>†</sup>':''}</span></td>`}).join('')}<td>${spark(vals)}</td></tr>`}).join('')+'</tbody>';
+
+/* plain-language explanations for each test: [what it is, what it does in the body, if low, if high, what it means for her] */
+const INFO={
+ 'Haemoglobin':['The protein inside red blood cells that carries oxygen.','It picks up oxygen in the lungs and delivers it to every organ, including the heart and brain.','Less oxygen reaches the body: tiredness, breathlessness on stairs, dizziness, a faster heartbeat.','Rare; can come from dehydration or lung disease.','Low at almost every test (11.3 now). This adds to her tiredness and breathlessness. With two blood thinners, slow blood loss and low iron should be checked.'],
+ 'RBC count':['The number of red blood cells.','Red cells carry haemoglobin, and so oxygen, around the body.','Anaemia: tiredness and breathlessness.','Thick blood; seen with dehydration or some marrow conditions.','Normal, at the low end.'],
+ 'PCV (haematocrit)':['The share of the blood made up of red cells.','Shows how much of the blood can carry oxygen.','Anaemia.','Thick blood or dehydration.','Low in 2023, now just inside normal (37.3).'],
+ 'MCV':['The average size of a red blood cell.','Helps find the cause of anaemia.','Small cells: usually low iron.','Large cells: usually low vitamin B12 or folate, or alcohol.','Normal size. The pale colour (MCH, MCHC) points more towards iron.'],
+ 'MCH':['The amount of haemoglobin in each red cell.','Shows how well each cell is filled with haemoglobin.','Pale cells: often low iron.','Seen with low B12 or folate.','Just dropped below normal (26.7). Together with low MCHC, this suggests low iron.'],
+ 'MCHC':['How concentrated the haemoglobin is inside red cells.','Another sign of how "full" each red cell is.','Pale cells: a typical sign of low iron.','Rare; certain inherited red-cell conditions.','Low at every test since 2023. Worth an iron test (ferritin and iron saturation).'],
+ 'WBC count':['The number of white blood cells.','They fight infection.','Higher risk of infection; some medicines or marrow problems.','Infection, inflammation or stress.','Normal at every test.'],
+ 'Platelets':['Tiny cells that help blood clot.','They plug small cuts and stop bleeding.','Easier bruising and bleeding, more so on blood thinners.','Higher clot risk; seen with inflammation or low iron.','Now at the bottom of normal (1,50,000), down from 2,36,000. Not an emergency, but the doctor should know, since she takes two blood thinners.'],
+ 'Polymorphs':['The most common white cell, also called neutrophils.','The first defence against bacterial infection.','Higher risk of infection.','Bacterial infection, stress or steroids.','Normal; at the top of the range now (70%).'],
+ 'Lymphocytes':['White cells of the immune system.','Fight viruses and make antibodies.','Weaker immunity.','Viral infections.','Slightly high in 2023; normal since.'],
+ 'Eosinophils':['White cells linked to allergy.','Respond to allergies and parasites.','Usually not important.','Allergy, asthma or worms.','Normal.'],
+ 'Monocytes':['Large white cells that clean up.','Remove dead cells and germs.','Usually not important.','Recovery from infection, or long-term inflammation.','Slightly high in the last three tests (5–6%). Usually not important on its own.'],
+ 'Basophils':['A rare white cell.','Involved in allergic reactions.','Not important.','Rare; some allergies or blood conditions.','Normal.'],
+ 'ESR (1 hour)':['How fast red cells settle in a tube.','A general sign of inflammation somewhere in the body.','Not important.','Inflammation, infection, anaemia or older age.','High (76) in 2023 and never repeated. Worth adding to the next blood test.'],
+ 'Creatinine':['A waste product from muscles, cleared by the kidneys.','Shows how well the kidneys are filtering the blood.','Low muscle mass; usually not important.','The kidneys are filtering less well.','Rose from 0.82 to about 1.08 and has stayed there.'],
+ 'eGFR, filtration':['An estimate of how much blood the kidneys clean each minute, worked out from creatinine and age.','Healthy kidneys remove waste, extra water and medicines like lithium.','Kidneys are weaker. Medicines can build up, especially lithium.','Not a concern.','Fell from about 76 to 53 (stage 3a). Steady for the past year. Check every 3 months while on lithium.'],
+ 'Urea':['A waste product from protein, cleared by the kidneys.','Another sign of kidney function and hydration.','Low protein diet; not important.','Dehydration, kidney weakness or a high protein diet.','Normal, slowly rising (23 to 37).'],
+ 'Uric acid':['A waste product from breaking down food and cells.','Normally cleared by the kidneys.','Not important.','Can cause gout (painful joints) and kidney stones.','Slightly high, improving (6.9 to 6.4).'],
+ 'Calcium':['A mineral in blood and bones.','Keeps bones strong and helps nerves, muscles and the heart work.','Muscle cramps, weak bones.','Tiredness, confusion, constipation. Lithium can raise it.','Normal in 2023, not checked since. Lithium users should have it checked.'],
+ 'LDL cholesterol':['The "bad" cholesterol.','It builds up inside artery walls and narrows them, which causes strokes and heart attacks.','Very low is not harmful.','More fatty build-up in arteries.','Excellent: down from 142 to 58, below the stroke target of 70. The statin is working.'],
+ 'Total cholesterol':['All the cholesterol in the blood.','Cholesterol builds cell walls and some hormones.','On a statin, low is the goal.','Higher artery risk.','133. Low on a statin is good, even though the lab marks it low.'],
+ 'HDL, good cholesterol':['The "good" cholesterol.','It carries cholesterol away from the arteries to the liver.','Higher artery risk.','Protective.','Good (57).'],
+ 'Triglycerides':['Fats in the blood from food, especially sugar, sweets and fried food.','A store of energy.','Not important.','Higher artery and heart risk.','Came down from 190 to 90. Normal.'],
+ 'VLDL':['A carrier of triglycerides in the blood.','Moves fats from the liver to the body.','Not important.','Higher artery risk.','Normal now (18).'],
+ 'LDL / HDL ratio':['Bad cholesterol compared with good cholesterol.','A quick sign of artery risk.','Good.','Higher risk.','Very good (1.0).'],
+ 'Cholesterol / HDL ratio':['Total cholesterol compared with good cholesterol.','Another sign of artery risk.','Good.','Higher risk.','Good (2.3), down from 4.6.'],
+ 'Lithium level':['The amount of lithium (Licab) in the blood.','Lithium keeps her mood steady. Too little may not work; too much can be toxic.','The mood may be less protected.','Shaky hands, unsteady walking, confusion, vomiting. Weak kidneys and dehydration raise it.','0.52–0.64: the low-normal range often aimed for in older adults. Keep testing every 3 months.'],
+ 'TSH':['A signal from the brain telling the thyroid gland to work.','The thyroid sets the body\'s energy, heart rate and temperature.','The thyroid may be overactive: fast heartbeat, weight loss.','The thyroid may be slow: tiredness, weight gain, feeling cold, slow heart. Lithium can cause this.','Normal (3.44). Lithium can slow the thyroid, so keep checking.'],
+ 'T3':['An active thyroid hormone.','Controls energy and how fast the body works.','Slow thyroid.','Overactive thyroid.','Normal.'],
+ 'T4':['The main thyroid hormone.','Turned into T3; controls energy and metabolism.','Slow thyroid.','Overactive thyroid.','Normal.'],
+ 'Free T3':['The unbound, active part of T3.','Gives a more exact view of the thyroid.','Slow thyroid.','Overactive thyroid.','Checked once in 2023.'],
+ 'Free T4':['The unbound part of T4.','Gives a more exact view of the thyroid.','Slow thyroid.','Overactive thyroid.','Checked once in 2023.'],
+ 'SGOT (AST)':['A liver and muscle enzyme.','Leaks into the blood when liver or muscle cells are damaged.','Not important.','Liver or muscle stress, including from some medicines.','Normal. The statin is not harming the liver.'],
+ 'SGPT (ALT)':['A liver enzyme.','The most specific sign of liver cell damage.','Not important.','Liver stress from fat, alcohol, infection or medicines.','Normal.'],
+ 'Bilirubin, total':['A yellow pigment from old red cells, cleared by the liver.','Shows how well the liver clears waste.','Not important.','Jaundice (yellow eyes), liver or bile problems.','Normal.'],
+ 'Bilirubin, direct':['The part of bilirubin already processed by the liver.','Helps find where a bilirubin problem starts.','Not important.','Bile duct or liver problem.','Normal.'],
+ 'Alkaline phosphatase':['An enzyme from liver, bile ducts and bone.','Shows bile flow and bone turnover.','Not important.','Bile duct blockage or bone disease.','Normal.'],
+ 'Albumin':['The main protein in blood, made by the liver.','Keeps fluid inside blood vessels and carries medicines.','Poor nutrition, liver or kidney loss; swollen feet.','Dehydration.','Normal (4.3). Her nutrition is good.'],
+ 'Total protein':['All the proteins in the blood.','Nutrition, immunity and fluid balance.','Poor nutrition or protein loss.','Dehydration or some immune conditions.','Normal.'],
+ 'Globulin':['Proteins that include antibodies.','Part of the immune system.','Weaker immunity.','Inflammation or some immune conditions.','Normal.'],
+ 'D-dimer (clot marker)':['A piece left behind when a blood clot breaks down.','Shows if clots are forming and dissolving in the body.','Normal.','A clot is or was present somewhere.','Very high (1,084) at the stroke in Aug 2025. Back to normal (326) on apixaban: the blood thinner is working.'],
+ 'NT-proBNP (heart strain)':['A hormone released when the heart muscle is stretched or strained.','Shows how hard the heart is working.','Normal.','Heart strain or heart failure; also raised by AF and age.','Raised (345). With the stiff heart muscle on the echo, this suggests the breathlessness comes from the heart. Worth repeating.'],
+ 'PT (clotting time)':['How long blood takes to clot in a test tube.','Checks the clotting system.','Not important.','Blood clots more slowly; bleeding risk.','Normal (tested before apixaban).'],
+ 'INR':['A standard way of reporting clotting time.','Used to monitor older blood thinners like warfarin.','Not important.','Bleeding risk.','Normal. Apixaban does not need INR checks.'],
+ 'Homocysteine':['An amino acid in the blood.','High levels damage blood vessels and raise stroke risk.','Not important.','Higher stroke and heart risk; often from low B12 or folate.','High (17.4) in Aug 2025. Fdson 12 (folic acid + B12) treats this. Recheck to see if it worked.'],
+ 'Ferritin (iron store)':['The body\'s stored iron.','Iron is needed to make haemoglobin.','Iron is running out: anaemia follows.','Inflammation or iron overload.','66.9 in Aug 2025, normal then. With haemoglobin and MCH now low, repeat it with iron saturation.'],
+ 'Lipoprotein(a)':['An inherited type of cholesterol particle.','High levels raise artery risk regardless of diet.','Good.','Higher artery risk.','Normal (10). Good news, and it doesn\'t change over life.'],
+ 'Ammonia (lab asked to repeat)':['A waste product normally cleared by the liver.','High levels can affect the brain (drowsiness, confusion).','Not important.','Liver problems; but the test is easily wrong if the sample waits.','139 once. The lab marked it unreliable. Repeat only if she is drowsy or confused.'],
+ 'Fasting sugar':['Blood sugar after an overnight fast.','Shows if she has diabetes.','Low sugar: shaky, sweaty, confused.','Diabetes risk.','Normal in 2023. An HbA1c (3-month sugar average) is due.'],
+ 'Sugar after meal':['Blood sugar 2 hours after eating.','Shows how the body handles sugar from food.','Low sugar.','Diabetes risk.','Normal in 2023.']
+};
+
+const rows=M.map((r,i)=>[r,i]).filter(([r])=>r.length>1).map(([,i])=>i);
+const dlg=$('ti');let cur=-1;
+function cellClass(r,v){const [, ,lo,hi, , bad]=r;const x=num(v);if(lo==null)return['ok',''];if(x<lo)return[bad?'bad':'lo',' ↓'];if(x>hi)return[bad?'bad':'hi',' ↑'];return['ok','']}
+function openInfo(i){cur=i;const r=M[i],[n,u,lo,hi,vals]=r,t=INFO[n]||['','','','',''];
+ $('tiName').textContent=n;$('tiUnit').textContent=(u?u+' · ':'')+'normal '+rng(lo,hi);
+ $('tiVals').innerHTML=vals.map((v,k)=>{if(v==null)return '';const [c,a]=cellClass(r,v);return `<div><em>${D[k]}</em><span class="v ${c}">${fmt(v)}${a}${String(v).includes('†')?'<sup>†</sup>':''}</span></div>`}).join('');
+ $('tiWhat').textContent=t[0];$('tiBody').textContent=t[1];$('tiLo').textContent=t[2];$('tiHi').textContent=t[3];$('tiHer').textContent=t[4];
+ const p=rows.indexOf(i);$('tiPrev').disabled=p<=0;$('tiNext').disabled=p>=rows.length-1;
+ if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+ dlg.querySelector('.ti-in').scrollTop=0}
+$('mx').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr)openInfo(+tr.dataset.i)});
+$('tiX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('tiPrev').addEventListener('click',()=>{const p=rows.indexOf(cur);if(p>0)openInfo(rows[p-1])});
+$('tiNext').addEventListener('click',()=>{const p=rows.indexOf(cur);if(p<rows.length-1)openInfo(rows[p+1])});
+
 /* bars */
 const bars=(id,rows,max,line,unit)=>{$(id).innerHTML=rows.map(([d,v,c])=>`<div class="bar" style="--c:${C[c]}"><span class="mute">${d}</span><div class="t"><div class="f" data-w="${v/max*100}" style="width:${v/max*100}%"></div><div class="ln" style="left:${line/max*100}%"></div></div><b>${v}</b></div>`).join('')};
-bars('ldl',[['Oct 2023',111,'orange'],['Aug 2025',142,'red'],['Feb 2026',61,'green']],160,70);
-bars('hb',[['Oct 2023',11.3,'orange'],['Aug 2025',13.6,'green'],['Feb 2026',11.4,'orange']],16,12);
+bars('ldl',[['Oct 2023',111,'orange'],['Aug 2025',142,'red'],['Feb 2026',61,'green'],['Dec 2026',58,'green']],160,70);
+bars('hb',[['Oct 2023',11.3,'orange'],['Aug 2025',13.6,'green'],['Feb 2026',11.4,'orange'],['Dec 2026',11.3,'orange']],16,12);
 
 /* eGFR line */
 const eg=[['Oct 23',76],['May 24',65],['Aug 25',53],['Feb 26',55],['May 26',53]];
@@ -596,11 +899,11 @@ const ro=new ResizeObserver(draw);ro.observe(svg);draw();
 
 /* suggested path steps */
 const steps=[
- {c:'red',area:'Slow heart rate',now:'Propranolol 80 mg a day (for tremor) and lithium both slow a heart that already drops to 39 bpm with heart block.',
+ {c:'red',area:'Slow heart rate',now:'Betacap went up from 20 mg to 80 mg a day during 2026. The 39 bpm tracing was taken on 20 mg, before the increases. Lithium also slows the heart.',
   sug:'Ask the cardiologist and psychiatrist together whether propranolol can be <b>tapered off slowly</b> and the tremor handled another way. Then repeat the Holter.',
   flow:['Taper propranolol slowly','Repeat Holter in 2–4 weeks','If still slow with symptoms, check for a pacemaker'],
   why:'Beta-blockers are generally avoided when the heart is slow with heart block. Lithium can also slow the heart\'s natural pacemaker. Guidelines support a pacemaker when a tachy-brady pattern causes symptoms, or when a needed medicine such as lithium slows the heart.'},
- {c:'red',area:'Two blood thinners',now:'Apixaban plus aspirin, 16 months after the stroke. Haemoglobin has fallen to 11.4.',
+ {c:'red',area:'Two blood thinners',now:'Apixaban plus aspirin, 16 months after the stroke. Haemoglobin is still low at 11.3 (Dec 2026), and platelets are at the bottom of normal.',
   sug:'Ask whether she can move to <b>apixaban alone</b>, unless the neurologist has a specific reason to keep aspirin for the basilar artery narrowing.',
   flow:['Neurologist view on basilar narrowing','Decide: apixaban alone, or both for a set time','Check haemoglobin and iron'],
   why:'The 2023 American AF guideline prefers a blood thinner alone over adding aspirin for stable artery disease. A Dec 2025 study found about three times the rate of major bleeding when aspirin was added without a clear reason.'},
@@ -616,7 +919,7 @@ const steps=[
   sug:'<b>Keep lithium</b> at a low-normal level, with kidney, lithium, thyroid and calcium tests every 3 months. Agree a review point now (for example, eGFR below 45 or still falling).',
   flow:['Tests every 3 months','Steady fluids, no NSAID painkillers','If below the review point, psychiatrist plans next step'],
   why:'Experts no longer stop lithium automatically at this kidney level. Older adults are often kept at about 0.4–0.7. Kidney decline is usually slow, and relapse is a serious risk.'},
- {c:'green',area:'Cholesterol, vitamins and recovery',now:'LDL 61 on rosuvastatin 40 mg. Fdson 12 twice a day for high homocysteine. Left-side numbness.',
+ {c:'green',area:'Cholesterol, vitamins and recovery',now:'LDL 58 on rosuvastatin 40 mg (Dec 2026). Fdson 12 twice a day for high homocysteine. Left-side numbness.',
   sug:'Ask whether <b>rosuvastatin 20 mg</b> keeps LDL under 70, and whether Fdson can go to once a day after a homocysteine and B12 recheck. Start <b>physiotherapy</b> for balance and sensation.',
   flow:['Lipids, B12, homocysteine','Adjust doses if on target','Physio and a daily walk'],
   why:'The US rosuvastatin label advises extra care above 20 mg in Asian patients. Fewer tablets mean fewer side effects. Rehabilitation improves balance and lowers the fall risk while she is on blood thinners.'}
@@ -633,7 +936,7 @@ const meds=[
  ['orange','Rosuson 40','Rosuvastatin 40 mg · 1 a day','Cholesterol; LDL now 61','Discuss: would 20 mg keep LDL on target?'],
  ['orange','Fdson 12','Folic acid 5 mg + vitamin B12 · 2 a day','High homocysteine','Recheck levels; maybe 1 a day'],
  ['green','Licab','Lithium carbonate · 1 a day','Keeps bipolar II stable','Keep, with tests every 3 months'],
- ['red','Betacap TR 40','Propranolol slow release · 2 a day','Lithium hand tremor','Discuss: slows an already slow heart'],
+ ['red','Betacap TR 40','Propranolol slow release · 40 mg twice a day since 16 May 2026','Lithium hand tremor','Discuss: dose up 4 times; slows an already slow heart'],
  ['green','S-Citapad 2.5','Escitalopram 2.5 mg · 1 a day','Mood','Keep; very low dose'],
  ['red','Pacitane 2','Trihexyphenidyl 2 mg · 1 a day','Usually for medicine-caused stiffness','Discuss: slow taper if not needed']
 ];
@@ -650,8 +953,8 @@ $('rules').innerHTML=rules.map(([t,l])=>`<div class="card"><h3>${t}</h3><ul>${l.
 
 /* doctor questions */
 const ask=[
- ['red','Cardiologist',['She also takes propranolol 80 mg a day for tremor, plus lithium. With a lowest heart rate of 39, heart block and a 2.4 s pause, is propranolol safe for her?','Could the slow heart explain her tiredness, low diastolic BP (52–79) and odd feeling when walking? Can we repeat the Holter?','Is this tachy-brady syndrome? Would a pacemaker help, now or later?','Is aspirin still needed with apixaban 16 months on? Haemoglobin fell from 13.6 to 11.4.','Does she have HFpEF? Would dapagliflozin or empagliflozin help, given lithium?','LDL is 61. Could rosuvastatin go from 40 mg to 20 mg?','What BP and pulse range should we aim for?']],
- ['blue','Psychiatrist',['The heart is slow, with heart block. Is there a safer tremor treatment than propranolol?','Why was Pacitane started? Can it be tapered slowly?','What lithium level do you want at eGFR 53? How often should we test?','If heart medicines (SGLT2 inhibitors, water tablets) are added, how should lithium be watched?','At what kidney level would you change from lithium, and to what?']],
+ ['red','Cardiologist',['Her heart went down to 39 with heart block and a 2.4 s pause while on Betacap 20 mg a day. The psychiatrist has since raised it to 80 mg a day. Is it safe for her heart?','Could the slow heart explain her tiredness, low diastolic BP (52–79) and odd feeling when walking? Can we repeat the Holter?','Is this tachy-brady syndrome? Would a pacemaker help, now or later?','Is aspirin still needed with apixaban 16 months on? Haemoglobin fell from 13.6 to 11.3 and has stayed low.','Does she have HFpEF? Would dapagliflozin or empagliflozin help, given lithium?','LDL is 58. Could rosuvastatin go from 40 mg to 20 mg?','What BP and pulse range should we aim for?']],
+ ['blue','Psychiatrist (Anilbhai)',['Betacap went from 20 to 80 mg a day in 2026. Her heart was already slow (39, heart block) on 20 mg. Is there a safer tremor treatment?','Why was Pacitane started? Can it be tapered slowly?','What lithium level do you want at eGFR 53? How often should we test?','If heart medicines (SGLT2 inhibitors, water tablets) are added, how should lithium be watched?','At what kidney level would you change from lithium, and to what?']],
  ['purple','Neurologist',['What is the plan for the basilar artery narrowing? Does it need aspirin?','Will the left-side numbness improve? Which rehabilitation is best?','Could the odd feeling when walking be from the stroke, medicines or heart?','Is a follow-up MRI or artery scan needed?']],
  ['green','Family physician',['Can you order the tests and keep one master medicine list?','Anaemia check: iron, B12, stool for hidden blood','Are compression stockings suitable for her varicose veins?','Is she up to date on flu and pneumonia vaccines?']]
 ];
